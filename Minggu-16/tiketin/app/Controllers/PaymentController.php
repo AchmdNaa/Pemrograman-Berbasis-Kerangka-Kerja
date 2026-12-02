@@ -27,6 +27,11 @@ class PaymentController extends BaseController
             return redirect()->back()->with('error', $e->getMessage());
         }
 
+        if ($payment['payment_method'] === 'manual') {
+            return redirect()->to('/customer/bookings/' . $this->request->getPost('booking_code'))
+                ->with('success', 'Silakan transfer sesuai nominal, lalu tunggu verifikasi admin.');
+        }
+
         // Di produksi: redirect ke halaman pembayaran gateway (Snap Midtrans, Xendit invoice, dll)
         return redirect()->to('/payment-sim/' . $payment['payment_reference']);
     }

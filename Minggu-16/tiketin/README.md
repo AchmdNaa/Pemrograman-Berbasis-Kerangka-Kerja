@@ -1,7 +1,9 @@
 # TIKETIN – Online Ticket Booking (CodeIgniter 4)
 
 Implementasi MVP dari PRD TIKETIN (latihan Pemrograman Berbasis Kerangka Kerja).
-Stack: CodeIgniter 4.7, PHP 8.2+, MySQL 8 / MariaDB, Bootstrap 5, Dompdf, endroid/qr-code.
+Stack: CodeIgniter 4.7, PHP 8.2–8.5, MySQL 8 / MariaDB, Bootstrap 5, DataTables, Chart.js, Dompdf, PhpSpreadsheet, endroid/qr-code, codeigniter4/settings.
+
+> **Catatan PHP 8.6:** CodeIgniter 4.7.6 belum kompatibel (muncul error `create_sid()` di session handler). Pakai PHP 8.5, misalnya `brew install php@8.5`.
 
 Penjelasan desain dan keamanan ada di **[PENJELASAN.md](PENJELASAN.md)**.
 
@@ -19,7 +21,7 @@ cp env.example .env
 mysql -u root -e "CREATE DATABASE tiketin CHARACTER SET utf8mb4"
 
 # 4. Migration + data demo
-php spark migrate
+php spark migrate --all          # --all: ikut membuat tabel `settings` dari library codeigniter4/settings
 php spark db:seed TiketinSeeder
 
 # 5. Jalankan
@@ -27,7 +29,9 @@ php spark serve
 # buka http://localhost:8080
 ```
 
-Ekstensi PHP yang dibutuhkan: `intl`, `mbstring`, `mysqli`, `gd` (untuk QR), `dom` (untuk Dompdf).
+Ekstensi PHP yang dibutuhkan: `intl`, `mbstring`, `mysqli`, `gd` (untuk QR), `dom` (untuk Dompdf), `zip` (untuk Excel).
+
+Semua aset frontend (Bootstrap, Bootstrap Icons, DataTables, Chart.js, html5-qrcode, font Inter) disimpan lokal di `public/assets/vendor`, jadi aplikasi tetap jalan tanpa internet/CDN.
 
 ### Akun demo (password: `password123`)
 
@@ -44,7 +48,8 @@ Ekstensi PHP yang dibutuhkan: `intl`, `mbstring`, `mysqli`, `gd` (untuk QR), `do
 2. Di halaman booking pilih metode lalu klik **Bayar**. Kamu akan masuk ke *Payment Gateway Simulator*. Klik **Simulasikan BERHASIL**.
 3. Booking jadi **Paid**, e-ticket + QR terbit di **Tiket Saya**, dan bisa diunduh sebagai PDF.
 4. Login sebagai **officer**, buka **Check-in**, lalu scan QR pakai kamera (atau tempel token manual). Scan kedua akan **ditolak** ("sudah digunakan").
-5. Login sebagai **admin/organizer** untuk melihat dashboard, laporan, dan export PDF/CSV.
+5. Login sebagai **admin/organizer** untuk melihat dashboard, laporan, dan export PDF/Excel.
+6. Coba juga: metode **Konfirmasi Manual** (diverifikasi admin di menu Transaksi → Pembayaran), **Refund** di menu Booking, **Lupa password** di halaman login (di mode development link reset ditampilkan di layar kalau SMTP belum diatur), halaman **Profil**, **Kategori Event**, **Data E-Ticket**, dan **Pengaturan**.
 
 ### Expire booking otomatis
 
@@ -67,7 +72,7 @@ curl -X POST http://localhost:8080/webhooks/payment -H "X-Signature: $SIG" -d "$
 ### Unit test
 
 ```bash
-vendor/bin/phpunit tests/unit/BookingServiceTest.php --no-coverage
+vendor/bin/phpunit --no-coverage
 ```
 
 ## Struktur penting

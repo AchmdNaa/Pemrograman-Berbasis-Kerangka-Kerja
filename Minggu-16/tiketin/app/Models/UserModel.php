@@ -18,6 +18,8 @@ class UserModel extends Model
         'password',
         'phone',
         'status',
+        'reset_token_hash',
+        'reset_expires_at',
     ];
     protected $useTimestamps = true;
 

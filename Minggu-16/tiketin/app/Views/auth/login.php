@@ -8,7 +8,7 @@
         <input name="password" type="password" class="form-control mb-3" placeholder="Password" required>
         <button class="btn btn-tk w-100">Masuk</button>
     </form>
-    <p class="mt-3 mb-0 small">Belum punya akun? <a href="<?= site_url('register') ?>">Daftar</a></p>
+    <p class="mt-3 mb-0 small d-flex justify-content-between"><span>Belum punya akun? <a href="<?= site_url('register') ?>">Daftar</a></span><a href="<?= site_url('forgot-password') ?>">Lupa password?</a></p>
     <?php if (ENVIRONMENT === 'development'): ?>
         <hr><small class="text-muted">Akun demo (password <code>password123</code>): admin@ / organizer@ / officer@ / customer@tiketin.test</small>
     <?php endif ?>

@@ -31,9 +31,31 @@
         </table>
     </div></div></div>
 </div>
+<div class="row g-3 mt-1">
+    <div class="col-lg-5"><div class="card"><div class="card-body">
+        <h6>Acara populer</h6>
+        <ol class="mb-0 ps-3 small">
+            <?php foreach ($stats['popular'] as $p): ?>
+                <li class="mb-1"><?= esc($p['event_name']) ?> <span class="text-muted">&middot; <?= esc($p['sold']) ?> tiket terjual</span></li>
+            <?php endforeach ?>
+            <?php if (! $stats['popular']): ?><li class="text-muted">Belum ada data.</li><?php endif ?>
+        </ol>
+    </div></div></div>
+    <div class="col-lg-7"><div class="card"><div class="card-body">
+        <h6><?= session('role') === 'organizer' ? 'Acara yang Anda kelola' : 'Statistik per acara' ?></h6>
+        <div class="table-responsive"><table class="table table-sm small mb-0">
+            <thead><tr><th>Acara</th><th>Kuota</th><th>Terjual</th><th>Tersedia</th><th>Pendapatan</th><th>Peserta</th><th>Hadir</th></tr></thead>
+            <?php foreach ($stats['perEvent'] as $e): ?>
+                <tr><td><?= esc($e['event_name']) ?></td><td><?= esc($e['quota']) ?></td><td><?= esc($e['sold']) ?></td><td><?= esc($e['available']) ?></td>
+                    <td><?= rupiah($e['revenue']) ?></td><td><?= esc($e['participants']) ?></td>
+                    <td><?= esc($e['attended']) ?><?= $e['participants'] > 0 ? ' (' . round($e['attended'] / $e['participants'] * 100) . '%)' : '' ?></td></tr>
+            <?php endforeach ?>
+        </table></div>
+    </div></div></div>
+</div>
 <?= $this->endSection() ?>
 <?= $this->section('scripts') ?>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="<?= base_url('assets/vendor/chartjs/chart.umd.js') ?>"></script>
 <script>
     // json_encode + JSON_HEX_TAG mengubah < dan > jadi \u003C / \u003E, jadi data dari DB
     // tidak bisa menutup tag script lebih awal (cegah XSS). Catatan: komentar JS pun tidak boleh

@@ -11,6 +11,18 @@ use CodeIgniter\Config\BaseConfig;
  */
 class Tiketin extends BaseConfig
 {
+    /**
+     * Nilai default. Admin bisa mengubah appName, supportEmail, adminFee, bookingTtlMinutes,
+     * dan bankAccount lewat menu Pengaturan; nilainya disimpan di tabel `settings`
+     * (library resmi codeigniter4/settings) dan dibaca dengan setting('Tiketin.adminFee').
+     */
+    public string $appName = 'TIKETIN';
+
+    public string $supportEmail = 'support@tiketin.test';
+
+    /** Rekening tujuan untuk metode "Konfirmasi Manual" */
+    public string $bankAccount = 'BCA 1234567890 a.n. TIKETIN';
+
     /** Biaya admin per booking (Rupiah). PRD 11.1 contoh Rp5.000 */
     public int $adminFee = 5000;
 

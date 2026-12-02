@@ -4,6 +4,7 @@ namespace App\Controllers;
 
 use App\Models\ActivityLogModel;
 use App\Models\UserModel;
+use App\Services\MailService;
 
 /** FR-001 .. FR-003 */
 class AuthController extends BaseController
@@ -107,5 +108,94 @@ class AuthController extends BaseController
             'officer'            => '/officer/checkin',
             default              => '/customer/dashboard',
         });
+    }
+
+    // ------------------------------------------------------------------
+    // FR-004 Lupa & reset password
+    // ------------------------------------------------------------------
+
+    public function forgotPassword()
+    {
+        return view('auth/forgot', ['title' => 'Lupa Password']);
+    }
+
+    public function sendResetLink()
+    {
+        $throttler = service('throttler');
+        if ($throttler->check('forgot-' . md5($this->request->getIPAddress()), 3, MINUTE) === false) {
+            return redirect()->back()->with('error', 'Terlalu banyak permintaan. Coba lagi sebentar.');
+        }
+        if (! $this->validate(['email' => 'required|valid_email'])) {
+            return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
+        }
+
+        $user = model(UserModel::class)->where(['email' => $this->request->getPost('email'), 'status' => 'active'])->first();
+        $devLink = null;
+        if ($user) {
+            $token = bin2hex(random_bytes(32)); // token asli hanya dikirim ke email
+            model(UserModel::class)->update($user['id'], [
+                'reset_token_hash' => hash('sha256', $token), // yang disimpan cuma hash-nya
+                'reset_expires_at' => date('Y-m-d H:i:s', strtotime('+30 minutes')),
+            ]);
+            $url = site_url('reset-password/' . $token);
+            $sent = (new MailService())->sendResetLink($user['email'], $user['name'], $url);
+            model(ActivityLogModel::class)->log('auth.reset_request', 'Minta reset password', (int) $user['id']);
+            // Khusus development tanpa SMTP: tampilkan link supaya fitur bisa dites
+            if (! $sent && ENVIRONMENT === 'development') {
+                $devLink = $url;
+            }
+        }
+
+        // Pesan SAMA baik email terdaftar atau tidak -> cegah enumerasi akun
+        return redirect()->back()
+            ->with('success', 'Kalau email tersebut terdaftar, link reset password sudah dikirim. Cek inbox/spam Anda.')
+            ->with('dev_link', $devLink);
+    }
+
+    private function userByToken(string $token): ?array
+    {
+        if (! preg_match('/^[a-f0-9]{64}$/', $token)) {
+            return null;
+        }
+
+        return model(UserModel::class)
+            ->where('reset_token_hash', hash('sha256', $token))
+            ->where('reset_expires_at >=', date('Y-m-d H:i:s'))
+            ->first();
+    }
+
+    public function resetPassword(string $token)
+    {
+        if (! $this->userByToken($token)) {
+            return redirect()->to('/forgot-password')->with('error', 'Link reset tidak valid atau sudah kedaluwarsa.');
+        }
+
+        return view('auth/reset', ['title' => 'Reset Password', 'token' => $token]);
+    }
+
+    public function processReset()
+    {
+        $rules = [
+            'token'            => 'required|exact_length[64]|alpha_numeric',
+            'password'         => 'required|min_length[8]|max_length[72]',
+            'password_confirm' => 'required|matches[password]',
+        ];
+        if (! $this->validate($rules)) {
+            return redirect()->back()->with('errors', $this->validator->getErrors());
+        }
+        $user = $this->userByToken((string) $this->request->getPost('token'));
+        if (! $user) {
+            return redirect()->to('/forgot-password')->with('error', 'Link reset tidak valid atau sudah kedaluwarsa.');
+        }
+
+        // Token sekali pakai: langsung dihapus setelah dipakai
+        model(UserModel::class)->update($user['id'], [
+            'password'         => password_hash((string) $this->request->getPost('password'), PASSWORD_DEFAULT),
+            'reset_token_hash' => null,
+            'reset_expires_at' => null,
+        ]);
+        model(ActivityLogModel::class)->log('auth.reset_done', 'Password direset', (int) $user['id']);
+
+        return redirect()->to('/login')->with('success', 'Password berhasil diganti. Silakan login.');
     }
 }

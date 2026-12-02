@@ -5,6 +5,8 @@ namespace App\Controllers;
 use App\Models\BookingModel;
 use App\Models\PaymentModel;
 use App\Services\BookingService;
+use App\Services\MailService;
+use App\Services\PdfService;
 use App\Services\PaymentService;
 use CodeIgniter\Exceptions\PageNotFoundException;
 use RuntimeException;
@@ -93,5 +95,49 @@ class BookingController extends BaseController
         }
 
         return redirect()->back()->with('error', 'Booking tidak bisa dibatalkan.');
+    }
+
+    private function ownBooking(string $code): array
+    {
+        $booking = model(BookingModel::class)
+            ->select('bookings.*, events.event_name, events.event_date, events.start_time, events.venue, events.address')
+            ->join('events', 'events.id = bookings.event_id')
+            ->where(['bookings.booking_code' => $code, 'bookings.user_id' => $this->userId()])
+            ->first();
+
+        return $booking ?? throw PageNotFoundException::forPageNotFound();
+    }
+
+    /** FR-044 Bukti transaksi (PDF) untuk booking yang sudah lunas */
+    public function receipt(string $code)
+    {
+        $booking = $this->ownBooking($code);
+        if (! in_array($booking['status'], ['Paid', 'Refunded'], true)) {
+            return redirect()->back()->with('error', 'Bukti transaksi tersedia setelah pembayaran lunas.');
+        }
+        $items = db_connect()->table('booking_items bi')->select('bi.*, tc.ticket_name')
+            ->join('ticket_categories tc', 'tc.id = bi.ticket_category_id')
+            ->where('bi.booking_id', $booking['id'])->get()->getResultArray();
+        $payment = model(PaymentModel::class)->where('booking_id', $booking['id'])->whereIn('payment_status', ['Paid', 'Refunded'])->first();
+
+        $pdf = (new PdfService())->render(view('bookings/receipt', compact('booking', 'items', 'payment')), 'A5');
+
+        return $this->response->setHeader('Content-Type', 'application/pdf')
+            ->setHeader('Content-Disposition', 'attachment; filename="bukti-' . $booking['booking_code'] . '.pdf"')
+            ->setBody($pdf);
+    }
+
+    /** Kirim ulang e-ticket ke email pemesan (FR-050) */
+    public function resend(string $code)
+    {
+        $booking = $this->ownBooking($code);
+        if ($booking['status'] !== 'Paid') {
+            return redirect()->back()->with('error', 'E-ticket hanya untuk booking lunas.');
+        }
+        $ok = (new MailService())->sendTickets((int) $booking['id']);
+
+        return redirect()->back()->with($ok ? 'success' : 'error', $ok
+            ? 'E-ticket dikirim ke ' . $booking['contact_email'] . '.'
+            : 'Email gagal dikirim (SMTP belum dikonfigurasi). E-ticket tetap bisa diunduh di Tiket Saya.');
     }
 }

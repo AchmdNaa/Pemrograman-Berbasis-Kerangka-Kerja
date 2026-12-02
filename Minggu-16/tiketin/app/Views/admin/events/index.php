@@ -4,7 +4,7 @@
     <h3>Kelola Event</h3>
     <a href="<?= site_url('admin/events/new') ?>" class="btn btn-tk"><i class="bi bi-plus"></i> Tambah Event</a>
 </div>
-<div class="card"><div class="table-responsive"><table class="table table-hover mb-0 align-middle">
+<div class="card"><div class="table-responsive"><table class="table table-hover mb-0 align-middle datatable">
     <thead><tr><th>Event</th><th>Kategori</th><th>Tanggal</th><th>Venue</th><th>Status</th><th></th></tr></thead>
     <tbody>
     <?php foreach ($events as $e): ?>
@@ -25,7 +25,6 @@
             </td>
         </tr>
     <?php endforeach ?>
-    <?php if (! $events): ?><tr><td colspan="6" class="text-center text-muted">Belum ada event.</td></tr><?php endif ?>
     </tbody>
 </table></div></div>
 <?= $this->endSection() ?>

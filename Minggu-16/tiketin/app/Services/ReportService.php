@@ -26,6 +26,76 @@ class ReportService
         return $builder;
     }
 
+    /** Daftar acara (FR-061) */
+    public function events(?array $eventIds): array
+    {
+        $b = $this->db->table('events e')
+            ->select('e.event_name, ec.category_name, e.event_date, e.start_time, e.venue, e.status, u.name AS organizer,
+                      COALESCE(SUM(tc.quota),0) AS quota, COALESCE(SUM(tc.sold_qty),0) AS sold')
+            ->join('event_categories ec', 'ec.id = e.category_id')
+            ->join('users u', 'u.id = e.organizer_id')
+            ->join('ticket_categories tc', 'tc.event_id = e.id', 'left')
+            ->where('e.deleted_at', null)
+            ->groupBy('e.id')->orderBy('e.event_date', 'DESC');
+
+        return $this->scope($b, $eventIds)->get()->getResultArray();
+    }
+
+    /** Transaksi pembayaran (FR-063) */
+    public function payments(?array $eventIds, ?string $from = null, ?string $to = null): array
+    {
+        $b = $this->db->table('payments p')
+            ->select('p.payment_reference, b.booking_code, e.event_name, b.contact_name, p.payment_method, p.amount, p.payment_status, p.created_at, p.paid_at')
+            ->join('bookings b', 'b.id = p.booking_id')
+            ->join('events e', 'e.id = b.event_id')
+            ->orderBy('p.id', 'DESC');
+        if ($from) {
+            $b->where('p.created_at >=', $from . ' 00:00:00');
+        }
+        if ($to) {
+            $b->where('p.created_at <=', $to . ' 23:59:59');
+        }
+
+        return $this->scope($b, $eventIds)->get()->getResultArray();
+    }
+
+    /** Acara populer = tiket terjual terbanyak (PRD 9.3 / 9.2) */
+    public function popularEvents(?array $eventIds, int $limit = 5, bool $publishedOnly = false): array
+    {
+        $b = $this->db->table('events e')
+            ->select('e.*, ec.category_name, COALESCE(SUM(tc.sold_qty),0) AS sold, MIN(tc.price) AS min_price')
+            ->join('event_categories ec', 'ec.id = e.category_id')
+            ->join('ticket_categories tc', 'tc.event_id = e.id', 'left')
+            ->where('e.deleted_at', null)
+            ->groupBy('e.id')
+            ->orderBy('sold', 'DESC')->orderBy('e.event_date', 'ASC')
+            ->limit($limit);
+        if ($publishedOnly) {
+            $b->where('e.status', 'published')->where('e.event_date >=', date('Y-m-d'));
+        }
+
+        return $this->scope($b, $eventIds)->get()->getResultArray();
+    }
+
+    /** Statistik per event untuk dashboard organizer (PRD 9.4) */
+    public function eventStats(?array $eventIds): array
+    {
+        $b = $this->db->table('events e')
+            ->select("e.id, e.event_name, e.event_date,
+                (SELECT COALESCE(SUM(quota),0) FROM ticket_categories WHERE event_id = e.id) AS quota,
+                (SELECT COALESCE(SUM(sold_qty),0) FROM ticket_categories WHERE event_id = e.id) AS sold,
+                (SELECT COALESCE(SUM(quota - reserved_qty - sold_qty),0) FROM ticket_categories WHERE event_id = e.id) AS available,
+                (SELECT COALESCE(SUM(total_amount),0) FROM bookings WHERE event_id = e.id AND status = 'Paid') AS revenue,
+                (SELECT COUNT(*) FROM e_tickets t JOIN booking_items bi ON bi.id = t.booking_item_id JOIN bookings b ON b.id = bi.booking_id
+                    WHERE b.event_id = e.id AND t.status <> 'Cancelled') AS participants,
+                (SELECT COUNT(*) FROM e_tickets t JOIN booking_items bi ON bi.id = t.booking_item_id JOIN bookings b ON b.id = bi.booking_id
+                    WHERE b.event_id = e.id AND t.status = 'Used') AS attended", false)
+            ->where('e.deleted_at', null)
+            ->orderBy('e.event_date', 'DESC');
+
+        return $this->scope($b, $eventIds)->get()->getResultArray();
+    }
+
     /** Pendapatan & tiket terjual per event (FR-062, FR-064) */
     public function salesByEvent(?array $eventIds, ?string $from = null, ?string $to = null): array
     {
@@ -118,6 +188,8 @@ class ReportService
             ->orderBy('b.id', 'DESC')->limit(8), $eventIds)->get()->getResultArray();
 
         return [
+            'popular'   => $this->popularEvents($eventIds),
+            'perEvent'  => $this->eventStats($eventIds),
             'events'    => $events,
             'trx'       => (int) $paid['trx'],
             'revenue'   => (float) $paid['revenue'],

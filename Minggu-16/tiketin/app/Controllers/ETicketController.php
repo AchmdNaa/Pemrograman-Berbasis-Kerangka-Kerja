@@ -5,8 +5,7 @@ namespace App\Controllers;
 use App\Services\QRCodeService;
 use App\Services\TicketService;
 use CodeIgniter\Exceptions\PageNotFoundException;
-use Dompdf\Dompdf;
-use Dompdf\Options;
+use App\Services\PdfService;
 
 /** FR-045 .. FR-051 */
 class ETicketController extends BaseController
@@ -42,16 +41,11 @@ class ETicketController extends BaseController
         $ticket = $this->findTicket($code);
         $html   = view('tickets/pdf', ['ticket' => $ticket, 'qr' => (new QRCodeService())->dataUri($ticket['qr_token'], 220)]);
 
-        $options = new Options();
-        $options->setIsRemoteEnabled(false); // jangan izinkan Dompdf fetch URL luar (cegah SSRF)
-        $dompdf = new Dompdf($options);
-        $dompdf->loadHtml($html);
-        $dompdf->setPaper('A5', 'portrait');
-        $dompdf->render();
+        $pdf = (new PdfService())->render($html, 'A5'); // PdfService mematikan remote fetch (cegah SSRF)
 
         return $this->response
             ->setHeader('Content-Type', 'application/pdf')
             ->setHeader('Content-Disposition', 'attachment; filename="' . $ticket['ticket_code'] . '.pdf"')
-            ->setBody($dompdf->output());
+            ->setBody($pdf);
     }
 }

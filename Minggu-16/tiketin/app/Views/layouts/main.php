@@ -1,23 +1,15 @@
+<?php helper(['setting', 'url', 'tiketin']); // layout juga dipakai halaman 403 dari filter, sebelum controller memuat helper ?>
 <!doctype html>
 <html lang="id">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= esc($title ?? 'TIKETIN') ?></title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <style>
-        /* Design system PRD 9.1 */
-        :root { --tk-primary:#123B72; --tk-secondary:#2563EB; --tk-accent:#F59E0B; --tk-bg:#F1F5F9; }
-        body { font-family: 'Inter', sans-serif; background: var(--tk-bg); }
-        .navbar-tk { background: var(--tk-primary); }
-        .btn-tk { background: var(--tk-secondary); color:#fff; } .btn-tk:hover { background: var(--tk-primary); color:#fff; }
-        .text-accent { color: var(--tk-accent); }
-        .hero { background: linear-gradient(135deg, var(--tk-primary), var(--tk-secondary)); color:#fff; border-radius: 1rem; }
-        .card { border: 0; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
-        .poster { height: 180px; object-fit: cover; background:#cbd5e1; }
-    </style>
+    <title><?= esc($title ?? setting('Tiketin.appName')) ?></title>
+    <link href="<?= base_url('assets/vendor/bootstrap/bootstrap.min.css') ?>" rel="stylesheet">
+    <link href="<?= base_url('assets/vendor/bootstrap-icons/bootstrap-icons.min.css') ?>" rel="stylesheet">
+    <link href="<?= base_url('assets/vendor/datatables/dataTables.bootstrap5.min.css') ?>" rel="stylesheet">
+    <link href="<?= base_url('assets/vendor/inter/inter.css') ?>" rel="stylesheet">
+    <link href="<?= base_url('assets/css/tiketin.css') ?>" rel="stylesheet">
 </head>
 <body>
 <?php $role = session('role'); ?>
@@ -29,18 +21,32 @@
             <ul class="navbar-nav me-auto">
                 <li class="nav-item"><a class="nav-link" href="<?= site_url('events') ?>">Event</a></li>
                 <?php if ($role === 'customer'): ?>
+                    <li class="nav-item"><a class="nav-link" href="<?= site_url('customer/dashboard') ?>">Dashboard</a></li>
                     <li class="nav-item"><a class="nav-link" href="<?= site_url('customer/bookings') ?>">Pesanan</a></li>
                     <li class="nav-item"><a class="nav-link" href="<?= site_url('customer/tickets') ?>">Tiket Saya</a></li>
                 <?php endif ?>
                 <?php if (in_array($role, ['admin', 'organizer'], true)): ?>
                     <li class="nav-item"><a class="nav-link" href="<?= site_url('admin/dashboard') ?>">Dashboard</a></li>
-                    <li class="nav-item"><a class="nav-link" href="<?= site_url('admin/events') ?>">Kelola Event</a></li>
-                    <li class="nav-item"><a class="nav-link" href="<?= site_url('admin/bookings') ?>">Booking</a></li>
-                    <li class="nav-item"><a class="nav-link" href="<?= site_url('admin/payments') ?>">Pembayaran</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Event &amp; Tiket</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="<?= site_url('admin/events') ?>">Kelola Event</a></li>
+                            <?php if ($role === 'admin'): ?><li><a class="dropdown-item" href="<?= site_url('admin/categories') ?>">Kategori Event</a></li><?php endif ?>
+                            <li><a class="dropdown-item" href="<?= site_url('admin/etickets') ?>">Data E-Ticket</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Transaksi</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="<?= site_url('admin/bookings') ?>">Booking</a></li>
+                            <li><a class="dropdown-item" href="<?= site_url('admin/payments') ?>">Pembayaran</a></li>
+                        </ul>
+                    </li>
                     <li class="nav-item"><a class="nav-link" href="<?= site_url('admin/reports') ?>">Laporan</a></li>
                 <?php endif ?>
                 <?php if ($role === 'admin'): ?>
                     <li class="nav-item"><a class="nav-link" href="<?= site_url('admin/users') ?>">Pengguna</a></li>
+                    <li class="nav-item"><a class="nav-link" href="<?= site_url('admin/settings') ?>">Pengaturan</a></li>
                 <?php endif ?>
                 <?php if (in_array($role, ['admin', 'organizer', 'officer'], true)): ?>
                     <li class="nav-item"><a class="nav-link" href="<?= site_url('officer/checkin') ?>">Check-in</a></li>
@@ -48,7 +54,7 @@
             </ul>
             <ul class="navbar-nav">
                 <?php if (session('user_id')): ?>
-                    <li class="nav-item"><span class="nav-link text-white-50"><?= esc(session('user_name')) ?> (<?= esc($role) ?>)</span></li>
+                    <li class="nav-item"><a class="nav-link" href="<?= site_url('profile') ?>"><i class="bi bi-person-circle"></i> <?= esc(session('user_name')) ?> <small class="text-white-50">(<?= esc($role) ?>)</small></a></li>
                     <li class="nav-item">
                         <form action="<?= site_url('logout') ?>" method="post" class="d-inline">
                             <?= csrf_field() ?>
@@ -67,7 +73,20 @@
     <?= view('partials/flash') ?>
     <?= $this->renderSection('content') ?>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="<?= base_url('assets/vendor/bootstrap/bootstrap.bundle.min.js') ?>"></script>
+<script src="<?= base_url('assets/vendor/jquery/jquery.min.js') ?>"></script>
+<script src="<?= base_url('assets/vendor/datatables/dataTables.min.js') ?>"></script>
+<script src="<?= base_url('assets/vendor/datatables/dataTables.bootstrap5.min.js') ?>"></script>
+<script>
+    // DataTables (PRD 7.2): pencarian, sorting, paging di tabel admin
+    document.querySelectorAll('table.datatable').forEach(t => new DataTable(t, {
+        pageLength: 10,
+        order: [],
+        language: { search: 'Cari:', lengthMenu: 'Tampilkan _MENU_ data', info: '_START_-_END_ dari _TOTAL_ data',
+                    infoEmpty: 'Tidak ada data', zeroRecords: 'Data tidak ditemukan', emptyTable: 'Tidak ada data',
+                    paginate: { previous: '‹', next: '›' } }
+    }));
+</script>
 <?= $this->renderSection('scripts') ?>
 </body>
 </html>

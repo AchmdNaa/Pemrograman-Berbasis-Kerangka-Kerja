@@ -33,6 +33,14 @@
 
     <div class="col-lg-5"><div class="card"><div class="card-body">
         <?php if ($booking['status'] === 'Pending'): ?>
+            <?php $manual = array_filter($payments, static fn ($p) => $p['payment_method'] === 'manual' && $p['payment_status'] === 'Pending'); ?>
+            <?php if ($manual): ?>
+                <div class="alert alert-info small">
+                    <strong>Menunggu verifikasi admin.</strong><br>
+                    Transfer <strong><?= rupiah($booking['total_amount']) ?></strong> ke <strong><?= esc(setting('Tiketin.bankAccount')) ?></strong>
+                    dengan berita <code><?= esc($booking['booking_code']) ?></code>.
+                </div>
+            <?php endif ?>
             <h5>Pembayaran</h5>
             <p>Bayar sebelum <strong><?= esc($booking['expired_at']) ?></strong>
                (<span id="countdown" data-expire="<?= esc(strtotime($booking['expired_at'])) ?>">--:--</span>)</p>
@@ -50,7 +58,12 @@
             </form>
         <?php elseif ($booking['status'] === 'Paid'): ?>
             <h5 class="text-success"><i class="bi bi-check-circle"></i> Lunas</h5>
-            <a href="<?= site_url('customer/tickets') ?>" class="btn btn-tk w-100">Lihat e-ticket</a>
+            <a href="<?= site_url('customer/tickets') ?>" class="btn btn-tk w-100 mb-2">Lihat e-ticket</a>
+            <a href="<?= site_url('customer/bookings/' . esc($booking['booking_code'], 'url') . '/receipt') ?>" class="btn btn-outline-secondary w-100 mb-2"><i class="bi bi-receipt"></i> Unduh bukti transaksi</a>
+            <form action="<?= site_url('customer/bookings/' . esc($booking['booking_code'], 'url') . '/resend') ?>" method="post">
+                <?= csrf_field() ?>
+                <button class="btn btn-outline-secondary w-100"><i class="bi bi-envelope"></i> Kirim e-ticket ke email</button>
+            </form>
         <?php else: ?>
             <h5>Booking <?= esc($booking['status']) ?></h5>
             <p class="text-muted">Stok tiket sudah dikembalikan. Silakan pesan ulang.</p>

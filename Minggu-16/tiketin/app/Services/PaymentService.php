@@ -19,7 +19,13 @@ use RuntimeException;
  */
 class PaymentService
 {
-    public const METHODS = ['virtual_account' => 'Virtual Account', 'qris' => 'QRIS', 'ewallet' => 'E-Wallet', 'bank_transfer' => 'Transfer Bank'];
+    public const METHODS = [
+        'virtual_account' => 'Virtual Account',
+        'qris'            => 'QRIS',
+        'ewallet'         => 'E-Wallet',
+        'bank_transfer'   => 'Transfer Bank',
+        'manual'          => 'Konfirmasi Manual (diverifikasi admin)',
+    ];
 
     private BaseConnection $db;
     private Tiketin $config;
@@ -132,6 +138,23 @@ class PaymentService
     }
 
     /**
+     * Verifikasi pembayaran manual oleh admin/organizer (matriks PRD: "Verifikasi pembayaran").
+     * Memakai markPaid() yang sama dengan webhook, jadi aturan stok & penerbitan tiket identik.
+     */
+    public function verifyManual(int $paymentId, bool $approve, int $actorId): array
+    {
+        $payment = $this->db->table('payments')->where(['id' => $paymentId, 'payment_method' => 'manual'])->get()->getRowArray();
+        if (! $payment || $payment['payment_status'] !== 'Pending') {
+            return ['http' => 409, 'status' => 'not_pending'];
+        }
+        model(ActivityLogModel::class)->log('payment.manual_' . ($approve ? 'approve' : 'reject'), "Payment {$payment['payment_reference']}", $actorId);
+
+        return $approve
+            ? $this->markPaid($paymentId, (int) round((float) $payment['amount']))
+            : $this->markFinal($paymentId, 'Failed');
+    }
+
+    /**
      * Pending -> Paid, reserved -> sold, terbitkan e-ticket. Semua dalam 1 transaksi.
      */
     private function markPaid(int $paymentId, int $amount): array
@@ -196,6 +219,9 @@ class PaymentService
         }
 
         model(ActivityLogModel::class)->log('payment.paid', "Booking {$booking['booking_code']} lunas, {$issued} e-ticket terbit", (int) $booking['user_id']);
+
+        // Kirim e-ticket via email SETELAH commit (FR-050). Gagal kirim tidak membatalkan pembayaran.
+        (new MailService())->sendTickets((int) $booking['id']);
 
         return ['http' => 200, 'status' => 'paid'];
     }

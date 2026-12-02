@@ -7,11 +7,12 @@
     </select></div>
     <div class="col-md-2"><input type="date" name="from" value="<?= esc($from) ?>" class="form-control" title="Dari (laporan penjualan)"></div>
     <div class="col-md-2"><input type="date" name="to" value="<?= esc($to) ?>" class="form-control" title="Sampai"></div>
-    <div class="col-md-4 d-flex gap-2">
+    <div class="col-md-4 d-flex gap-2 flex-wrap">
         <button class="btn btn-tk">Tampilkan</button>
         <?php $qs = http_build_query(['from' => $from, 'to' => $to]); ?>
         <a class="btn btn-outline-danger" href="<?= site_url("admin/reports/{$type}/pdf?{$qs}") ?>"><i class="bi bi-file-pdf"></i> PDF</a>
-        <a class="btn btn-outline-success" href="<?= site_url("admin/reports/{$type}/csv?{$qs}") ?>"><i class="bi bi-file-excel"></i> Excel (CSV)</a>
+        <a class="btn btn-outline-success" href="<?= site_url("admin/reports/{$type}/xlsx?{$qs}") ?>"><i class="bi bi-file-earmark-excel"></i> Excel</a>
+        <a class="btn btn-outline-secondary" href="<?= site_url("admin/reports/{$type}/csv?{$qs}") ?>">CSV</a>
     </div>
 </form>
 <div class="card"><div class="table-responsive"><table class="table table-sm table-striped mb-0 small">

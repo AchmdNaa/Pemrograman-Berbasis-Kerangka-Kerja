@@ -1,0 +1,9 @@
+/* TIKETIN - design system PRD 9.1 */
+:root { --tk-primary:#123B72; --tk-secondary:#2563EB; --tk-accent:#F59E0B; --tk-bg:#F1F5F9; }
+body { font-family: 'Inter', sans-serif; background: var(--tk-bg); }
+.navbar-tk { background: var(--tk-primary); }
+.btn-tk { background: var(--tk-secondary); color:#fff; } .btn-tk:hover { background: var(--tk-primary); color:#fff; }
+.text-accent { color: var(--tk-accent); }
+.hero { background: linear-gradient(135deg, var(--tk-primary), var(--tk-secondary)); color:#fff; border-radius: 1rem; }
+.card { border: 0; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.poster { height: 180px; object-fit: cover; background:#cbd5e1; }

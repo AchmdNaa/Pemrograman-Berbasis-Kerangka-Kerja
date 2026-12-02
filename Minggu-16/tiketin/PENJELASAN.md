@@ -4,10 +4,28 @@ Dokumen ini menjelaskan *kenapa* kodenya ditulis begini, bukan cuma *apa* isinya
 
 ---
 
-## 1. Cakupan: apa yang sudah dan belum dikerjakan
+## 1. Cakupan: semua kebutuhan PRD
 
-| Modul PRD | Status | Catatan |
+| Modul PRD | Status | Implementasi |
 |---|---|---|
+| Authentication (FR-001..004) | ✅ | Register, login (throttle 5x/menit), logout, **lupa & reset password** (token sekali pakai, berlaku 30 menit) |
+| User management + RBAC (FR-005..007) | ✅ | 4 role, CRUD user, filter role/status, aktif/nonaktif akun |
+| Event management (FR-008..017) | ✅ | CRUD, upload poster, kategori (**halaman Kategori Event**), publish, arsip (soft delete), pencarian + filter |
+| Ticket management (FR-018..025) | ✅ | Harga, kuota, periode jual, maks/order, aktif/nonaktif, sisa stok |
+| Booking (FR-026..035) | ✅ | Reservasi stok atomik, batas bayar (default 15 menit, bisa diatur), auto-expire, batal, riwayat |
+| Payment (FR-036..044) | ✅ | Gateway **disimulasikan** (alur webhook asli: HMAC, idempotency, log), **konfirmasi manual + verifikasi admin/organizer**, gagal/expired, **bukti transaksi PDF**, **refund** |
+| E-Ticket (FR-045..051) | ✅ | Kode unik, QR token acak, halaman tiket, PDF, **kirim via email** (butuh SMTP) |
+| QR Validation (FR-052..060) | ✅ | Scan kamera (html5-qrcode) / input manual, check-in atomik, tolak tiket terpakai, rekap kehadiran |
+| Reporting (FR-061..068) | ✅ | Daftar acara, penjualan, transaksi pembayaran, pendapatan, per kategori, peserta, kehadiran. Export **PDF (Dompdf)**, **Excel .xlsx (PhpSpreadsheet)**, dan CSV + dashboard Chart.js |
+| UI/UX (PRD 9) | ✅ | Design system 9.1, semua halaman 9.2 (termasuk **Profile**) dan 9.3 (termasuk **Event Categories, E-Tickets, Settings**), dashboard admin/organizer/officer 9.4, DataTables |
+
+Yang **tidak** dikerjakan karena memang di luar MVP (PRD 15.2 Future Development): promo/voucher, referral, refund otomatis lewat gateway, WhatsApp, aplikasi mobile, seat plan, dll.
+
+Batasan yang perlu kamu tahu:
+- **Payment gateway asli** (Midtrans/Xendit) belum diintegrasikan karena butuh akun sandbox. Penggantinya simulator yang memakai jalur webhook yang sama.
+- **Email** baru terkirim kalau SMTP diisi di `.env` (contoh Mailtrap ada di `env.example`). Tanpa SMTP, aplikasi tetap jalan dan error dicatat di log.
+
+---|---|---|
 | Authentication (FR-001..003) | ✅ | Register, login, logout. Login dibatasi 5x/menit per IP |
 | Lupa password (FR-004) | ❌ | Butuh layanan email. Prioritas Medium |
 | User management + RBAC (FR-005..007) | ✅ | 4 role, aktif/nonaktif akun |
@@ -139,9 +157,17 @@ Kenapa webhook dikecualikan dari CSRF (`Config/Filters.php`)? Webhook dipanggil 
 | **Session fixation** | penyerang menanam session ID sebelum korban login | `session()->regenerate(true)` setelah login |
 | **Password bocor** | database ter-dump | `password_hash()` (bcrypt) + `password_needs_rehash()` |
 | **Webhook palsu / replay** | kirim `{"status":"paid"}` sendiri | HMAC + `hash_equals` + idempotency + cek nominal |
-| **CSV/Formula injection** | nama peserta `=HYPERLINK(...)` dibuka admin di Excel | Sel yang diawali `= + - @` diberi prefix `'` |
+| **CSV/Formula injection** | nama peserta `=HYPERLINK(...)` dibuka admin di Excel | CSV: sel yang diawali `= + - @` diberi prefix `'`. Excel: teks ditulis dengan `setCellValueExplicit(..., TYPE_STRING)` sehingga tidak pernah dianggap formula |
+| **Reset password dibajak** | token reset bocor dari database | Yang disimpan hanya `sha256(token)`, token berlaku 30 menit dan sekali pakai, pesan "email terkirim" sama untuk email terdaftar/tidak |
+| **Ganti password lewat sesi curian** | | Ubah password di Profil wajib memasukkan password lama |
+| **Secret bisa diubah dari web** | admin dibobol lalu mengganti secret webhook | Menu Pengaturan hanya untuk nilai bisnis (biaya admin, batas bayar). Secret tetap di `.env` |
+| **Ketergantungan CDN** | CDN diretas / disusupi script | Semua aset JS/CSS disimpan lokal di `public/assets/vendor` |
 | **SSRF via PDF** | HTML berisi `<img src="http://169.254.169.254/...">` | Dompdf `isRemoteEnabled = false` |
 | **Clickjacking/MIME sniffing** | | Filter `secureheaders` aktif (X-Frame-Options, X-Content-Type-Options, dll) |
+
+### 🐞 Bug kedua: komentar yang memotong `<script>`
+
+Di dashboard admin sempat muncul potongan kode JavaScript sebagai teks. Penyebabnya komentar JS yang berisi teks tag penutup script. HTML parser tidak tahu itu komentar, jadi tag script dianggap selesai di situ. Mekanismenya **sama persis dengan XSS** lewat injeksi tag penutup script, makanya data dari database yang dimasukkan ke `<script>` wajib di-encode dengan `JSON_HEX_TAG`.
 
 ### 🐞 Bug yang saya temukan sendiri waktu testing
 
@@ -163,10 +189,9 @@ Pelajarannya: **validasi upload wajib dites pakai file jahat**, jangan cuma file
 ### Yang masih perlu ditambah untuk produksi
 
 - HTTPS wajib (NFR-003). Set `app.forceGlobalSecureRequests = true` dan cookie `secure`.
-- Content-Security-Policy (CSP). Sekarang masih pakai CDN, jadi CSP perlu di-whitelist.
+- Content-Security-Policy (CSP). Aset sudah lokal, tinggal memindahkan script inline ke file .js lalu aktifkan CSP `script-src 'self'`.
 - Refund otomatis kalau uang masuk setelah booking expired (sekarang dikembalikan sebagai HTTP 409 + tercatat di log).
 - Data peserta per tiket (sekarang semua tiket dalam satu booking memakai nama pemesan).
-- Lupa password dan kirim e-ticket via email.
 
 ---
 
@@ -188,7 +213,14 @@ Pelajarannya: **validasi upload wajib dites pakai file jahat**, jangan cuma file
 | 10 request booking (2 tiket @) ke stok sisa 8 | ✅ tepat 4 sukses, stok 0, tidak minus |
 | Booking lewat batas waktu → `php spark bookings:expire` | ✅ Expired, stok kembali |
 | Upload `shell.php` disamarkan sebagai PNG | ✅ ditolak (setelah fix) |
-| Unit test `calculateTotal` | ✅ 3 test lulus |
+| Unit test `calculateTotal`, HMAC, payload rusak, format token QR | ✅ 7 test lulus |
+| Konfirmasi manual → organizer verifikasi → Paid + e-ticket; customer coba verifikasi | ✅ / ditolak 403 |
+| Refund → Refunded, tiket Cancelled, stok terjual kembali | ✅ |
+| Lupa password → reset → token tidak bisa dipakai ulang | ✅ |
+| Ubah password dengan password lama salah | ✅ ditolak |
+| Hapus kategori yang masih dipakai event | ✅ ditolak |
+| Organizer buka Kategori/Pengaturan | ✅ 403 |
+| Export Excel .xlsx / PDF / CSV | ✅ |
 
 Catatan jujur: tes 10 request di atas jalan di `php spark serve` yang memproses request satu per satu, jadi itu membuktikan logika stoknya benar, tapi belum membuktikan konkurensi sungguhan. Perlindungan konkurensinya datang dari UPDATE bersyarat + row lock MySQL, dan bisa kamu tes di Apache/Nginx pakai `ab` atau `k6`.
 

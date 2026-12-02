@@ -18,8 +18,17 @@ class UserController extends BaseController
         if ($q !== '') {
             $m->groupStart()->like('users.name', $q)->orLike('users.email', $q)->groupEnd();
         }
+        // Filter role & status (PRD 9.3: tabel, pencarian, filter)
+        $role   = (string) $this->request->getGet('role');
+        $status = (string) $this->request->getGet('status');
+        if (in_array($role, ['admin', 'organizer', 'officer', 'customer'], true)) {
+            $m->where('roles.role_name', $role);
+        }
+        if (in_array($status, ['active', 'inactive'], true)) {
+            $m->where('users.status', $status);
+        }
 
-        return view('admin/users/index', ['title' => 'Kelola Pengguna', 'users' => $m->orderBy('users.id')->findAll(), 'q' => $q]);
+        return view('admin/users/index', ['title' => 'Kelola Pengguna', 'users' => $m->orderBy('users.id')->findAll(), 'q' => $q, 'role' => $role, 'status' => $status]);
     }
 
     public function new()

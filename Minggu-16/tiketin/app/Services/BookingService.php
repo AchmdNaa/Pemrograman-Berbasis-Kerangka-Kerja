@@ -24,6 +24,7 @@ class BookingService
     {
         $this->db     = $db ?? db_connect();
         $this->config = $config ?? config(Tiketin::class);
+        helper('setting'); // nilai biaya admin & batas bayar bisa diubah admin di menu Pengaturan
     }
 
     /**
@@ -93,7 +94,7 @@ class BookingService
             $items[] = ['category' => $cat, 'price' => $cat['price'], 'quantity' => $qty];
         }
 
-        $calc = self::calculateTotal($items, $this->config->adminFee);
+        $calc = self::calculateTotal($items, (int) setting('Tiketin.adminFee'));
 
         // 3) Transaksi database: reservasi stok + insert booking harus sukses semua atau batal semua
         $this->db->transBegin();
@@ -134,7 +135,7 @@ class BookingService
                 'discount'      => $calc['discount'],
                 'total_amount'  => $calc['total'],
                 'status'        => 'Pending',
-                'expired_at'    => date('Y-m-d H:i:s', strtotime("+{$this->config->bookingTtlMinutes} minutes")),
+                'expired_at'    => date('Y-m-d H:i:s', strtotime('+' . (int) setting('Tiketin.bookingTtlMinutes') . ' minutes')),
                 'created_at'    => $now,
                 'updated_at'    => $now,
             ]);
@@ -230,6 +231,55 @@ class BookingService
 
             throw $e;
         }
+
+        return true;
+    }
+
+    /**
+     * Refund booking yang sudah Paid (status Refunded, PRD 11.2 & 11.3).
+     * Tiket dibatalkan, payment ditandai Refunded, stok sold dikembalikan.
+     * Pengembalian dana ke customer sendiri dilakukan lewat payment gateway / manual.
+     */
+    public function refund(int $bookingId, int $actorId): bool
+    {
+        $this->db->transBegin();
+
+        try {
+            $booking = $this->db->query("SELECT * FROM bookings WHERE id = ? AND status = 'Paid' FOR UPDATE", [$bookingId])->getRowArray();
+            if (! $booking) {
+                $this->db->transRollback();
+
+                return false;
+            }
+            $items = $this->db->table('booking_items')->where('booking_id', $bookingId)->get()->getResultArray();
+            $used  = $this->db->table('e_tickets')->whereIn('booking_item_id', array_column($items, 'id') ?: [0])
+                ->where('status', 'Used')->countAllResults();
+            if ($used > 0) {
+                $this->db->transRollback();
+
+                throw new RuntimeException('Tidak bisa refund: sebagian tiket sudah dipakai check-in.');
+            }
+
+            foreach ($items as $item) {
+                $this->db->query(
+                    'UPDATE ticket_categories SET sold_qty = sold_qty - ? WHERE id = ? AND sold_qty >= ?',
+                    [$item['quantity'], $item['ticket_category_id'], $item['quantity']]
+                );
+            }
+            $now = date('Y-m-d H:i:s');
+            $this->db->table('e_tickets')->whereIn('booking_item_id', array_column($items, 'id'))->update(['status' => 'Cancelled']);
+            $this->db->table('payments')->where(['booking_id' => $bookingId, 'payment_status' => 'Paid'])
+                ->update(['payment_status' => 'Refunded', 'updated_at' => $now]);
+            $this->db->table('bookings')->where('id', $bookingId)->update(['status' => 'Refunded', 'updated_at' => $now]);
+
+            $this->db->transCommit();
+        } catch (\Throwable $e) {
+            $this->db->transRollback(); // aman walau sudah di-rollback (CI cek transDepth)
+
+            throw $e;
+        }
+
+        model(ActivityLogModel::class)->log('booking.refund', "Refund {$booking['booking_code']}", $actorId);
 
         return true;
     }
