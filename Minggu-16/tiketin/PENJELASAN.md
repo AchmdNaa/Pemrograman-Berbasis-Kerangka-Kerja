@@ -230,3 +230,13 @@ Catatan jujur: tes 10 request di atas jalan di `php spark serve` yang memproses 
 
 - **Data**: export tabel transaksi ke data warehouse kecil (mis. DuckDB/BigQuery sandbox), lalu bikin dashboard penjualan per jam/kategori di Looker Studio atau Metabase. Bisa juga analisis *conversion funnel* (lihat event → booking → paid → hadir).
 - **Security**: tulis laporan pentest mini untuk app ini (OWASP Top 10 checklist), coba scan pakai OWASP ZAP, dan dokumentasikan temuan + fix seperti bug upload di atas. Ini bagus untuk portofolio dan latihan lomba CTF/GEMASTIK kategori keamanan siber.
+
+## Update UI: mengikuti mockup Landing Page di soal
+
+- Tema diganti ke ungu/indigo + aksen kuning seperti gambar "Landing Page TIKETIN: Temukan Event Favoritmu" (variabel CSS di `public/assets/css/tiketin.css`, termasuk override `--bs-primary` supaya semua komponen Bootstrap ikut).
+- Navbar putih: logo, menu Beranda / Event / Kategori (dropdown) / Cara Beli / Bantuan, ikon cari, tombol Masuk (outline) dan Daftar (solid).
+- Hero gradient ungu dengan badge, judul "Event Favoritmu" kuning, 2 tombol, 3 fitur (Cepat & Mudah, Aman & Terpercaya, E-Tiket QR), ilustrasi HP + kartu tiket (CSS murni, tanpa gambar eksternal), dan wave di bawahnya.
+- Event Populer: pill filter kategori horizontal + 4 kartu per baris (foto dengan judul overlay, badge Populer/Baru, tombol favorit, tanggal "Sab, 12 Apr 2026", lokasi, "Mulai dari", Beli Tiket).
+- Kotak pencarian tetap ada (wajib di PRD 9.2), ditaruh menempel di bawah hero supaya hero tetap sama dengan mockup.
+- Section "Cara Beli Tiket" berisi 6 langkah dari gambar "Alur Customer" dan section "Bantuan" (FAQ).
+- Favorit (ikon hati) hanya disimpan di localStorage browser, tidak dikirim ke server.

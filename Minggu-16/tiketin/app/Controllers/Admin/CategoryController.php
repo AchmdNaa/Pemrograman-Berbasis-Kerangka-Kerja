@@ -32,6 +32,7 @@ class CategoryController extends BaseController
         }
         $v = $this->validator->getValidated();
         model(EventCategoryModel::class)->insert(['category_name' => $v['category_name'], 'description' => $v['description'] ?? null]);
+        cache()->delete('nav_categories');
         model(ActivityLogModel::class)->log('category.create', $v['category_name']);
 
         return redirect()->back()->with('success', 'Kategori ditambahkan.');
@@ -47,6 +48,7 @@ class CategoryController extends BaseController
         }
         $v = $this->validator->getValidated();
         model(EventCategoryModel::class)->update($id, ['category_name' => $v['category_name'], 'description' => $v['description'] ?? null]);
+        cache()->delete('nav_categories');
 
         return redirect()->back()->with('success', 'Kategori diperbarui.');
     }
@@ -59,6 +61,7 @@ class CategoryController extends BaseController
             return redirect()->back()->with('error', "Kategori {$cat['category_name']} masih dipakai event, tidak bisa dihapus.");
         }
         model(EventCategoryModel::class)->delete($id);
+        cache()->delete('nav_categories');
         model(ActivityLogModel::class)->log('category.delete', $cat['category_name']);
 
         return redirect()->back()->with('success', 'Kategori dihapus.');

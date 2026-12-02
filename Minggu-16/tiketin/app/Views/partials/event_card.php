@@ -1,19 +1,36 @@
-<div class="<?= $col ?? 'col-md-4' ?> mb-4">
-    <div class="card h-100">
-        <?php if ($event['poster']): ?>
-            <img src="<?= base_url('uploads/posters/' . esc($event['poster'], 'url')) ?>" class="card-img-top poster" alt="">
-        <?php else: ?>
-            <div class="poster d-flex align-items-center justify-content-center card-img-top"><i class="bi bi-image fs-1 text-white"></i></div>
-        <?php endif ?>
-        <div class="card-body">
-            <span class="badge text-bg-warning mb-2"><?= esc($event['category_name']) ?></span>
-            <h5 class="card-title"><?= esc($event['event_name']) ?></h5>
-            <p class="small text-muted mb-1"><i class="bi bi-calendar"></i> <?= esc(date('d M Y', strtotime($event['event_date']))) ?>, <?= esc(substr($event['start_time'], 0, 5)) ?></p>
-            <p class="small text-muted mb-2"><i class="bi bi-geo-alt"></i> <?= esc($event['venue']) ?></p>
-            <?php if (isset($event['min_price']) && $event['min_price'] !== null): ?>
-                <p class="small mb-2">Mulai <strong class="text-primary"><?= rupiah($event['min_price']) ?></strong></p>
+<?php
+// Kartu event mengikuti mockup: foto + judul overlay, badge Populer/Baru, tombol favorit, tanggal, lokasi, "Mulai dari", Beli Tiket
+$url   = site_url('events/' . esc($event['slug'], 'url'));
+$isHot = isset($event['sold']) && (int) $event['sold'] > 0;
+$isNew = ! $isHot && ! empty($event['created_at']) && strtotime($event['created_at']) >= strtotime('-7 days');
+?>
+<div class="<?= $col ?? 'col-sm-6 col-lg-4' ?> mb-4">
+    <div class="card event-card h-100">
+        <div class="event-media">
+            <?php if ($event['poster']): ?>
+                <img src="<?= base_url('uploads/posters/' . esc($event['poster'], 'url')) ?>" alt="Poster <?= esc($event['event_name'], 'attr') ?>">
+            <?php else: ?>
+                <div class="ph ph-<?= (int) $event['id'] % 5 ?>"><i class="bi bi-<?= category_icon($event['category_name'] ?? '') ?>"></i></div>
             <?php endif ?>
-            <a href="<?= site_url('events/' . esc($event['slug'], 'url')) ?>" class="btn btn-tk btn-sm stretched-link">Lihat detail</a>
+            <?php if ($isHot): ?><span class="tag tag-hot"><i class="bi bi-fire"></i> Populer</span>
+            <?php elseif ($isNew): ?><span class="tag tag-new">Baru</span><?php endif ?>
+            <button type="button" class="fav" data-fav="<?= (int) $event['id'] ?>" aria-label="Favorit"><i class="bi bi-heart"></i></button>
+            <h5 class="title"><?= esc($event['event_name']) ?></h5>
+        </div>
+        <div class="card-body d-flex flex-column">
+            <div class="meta"><i class="bi bi-calendar-event"></i> <?= esc(tgl_id($event['event_date'])) ?><?= ! empty($event['start_time']) ? ' · ' . esc(substr($event['start_time'], 0, 5)) : '' ?></div>
+            <div class="meta mb-3"><i class="bi bi-geo-alt"></i> <?= esc($event['venue']) ?></div>
+            <div class="d-flex justify-content-between align-items-end mt-auto">
+                <div>
+                    <?php if (isset($event['min_price']) && $event['min_price'] !== null): ?>
+                        <div class="price-label">Mulai dari</div>
+                        <div class="price"><?= (float) $event['min_price'] > 0 ? rupiah($event['min_price']) : 'Gratis' ?></div>
+                    <?php else: ?>
+                        <span class="badge bg-light text-dark"><?= esc($event['category_name'] ?? '') ?></span>
+                    <?php endif ?>
+                </div>
+                <a href="<?= $url ?>" class="btn btn-tk btn-sm stretched-link">Beli Tiket</a>
+            </div>
         </div>
     </div>
 </div>

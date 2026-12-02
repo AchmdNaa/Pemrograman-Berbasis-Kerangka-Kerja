@@ -31,7 +31,7 @@ class EventModel extends Model
     /** Event yang tampil ke publik: published & tanggalnya belum lewat */
     public function published(?string $keyword = null, ?int $categoryId = null)
     {
-        $this->select('events.*, event_categories.category_name')
+        $this->select('events.*, event_categories.category_name, (SELECT MIN(tc.price) FROM ticket_categories tc WHERE tc.event_id = events.id) AS min_price', false)
             ->join('event_categories', 'event_categories.id = events.category_id')
             ->where('events.status', 'published')
             ->where('events.event_date >=', date('Y-m-d'));

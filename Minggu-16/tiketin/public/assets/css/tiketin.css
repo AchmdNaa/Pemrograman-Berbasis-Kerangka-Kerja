@@ -1,9 +1,122 @@
-/* TIKETIN - design system PRD 9.1 */
-:root { --tk-primary:#123B72; --tk-secondary:#2563EB; --tk-accent:#F59E0B; --tk-bg:#F1F5F9; }
-body { font-family: 'Inter', sans-serif; background: var(--tk-bg); }
-.navbar-tk { background: var(--tk-primary); }
-.btn-tk { background: var(--tk-secondary); color:#fff; } .btn-tk:hover { background: var(--tk-primary); color:#fff; }
-.text-accent { color: var(--tk-accent); }
-.hero { background: linear-gradient(135deg, var(--tk-primary), var(--tk-secondary)); color:#fff; border-radius: 1rem; }
-.card { border: 0; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
-.poster { height: 180px; object-fit: cover; background:#cbd5e1; }
+/* TIKETIN - design system mengikuti mockup Landing Page di soal (tema ungu/indigo + aksen kuning) */
+:root {
+    --tk-dark: #2E1683;      /* indigo tua (awal gradient hero) */
+    --tk-primary: #5B2EE0;   /* ungu utama: tombol, link aktif */
+    --tk-primary-2: #7C4DFF; /* ungu terang (akhir gradient) */
+    --tk-navy: #1E1B4B;      /* teks logo & judul */
+    --tk-accent: #FBBF24;    /* kuning "Event Favoritmu" */
+    --tk-bg: #F7F7FB;
+    --bs-primary: var(--tk-primary);
+    --bs-primary-rgb: 91, 46, 224;
+    --bs-link-color: var(--tk-primary);
+    --bs-link-color-rgb: 91, 46, 224;
+    --bs-link-hover-color: var(--tk-dark);
+    --bs-link-hover-color-rgb: 46, 22, 131;
+}
+body { font-family: 'Inter', sans-serif; background: var(--tk-bg); color: #1f2937; }
+h1, h2, h3, h4, h5 { color: var(--tk-navy); }
+.text-accent { color: var(--tk-accent) !important; }
+.text-tk { color: var(--tk-primary) !important; }
+
+/* Tombol */
+.btn { border-radius: .7rem; font-weight: 600; }
+.btn-tk, .btn-primary { background: var(--tk-primary); border-color: var(--tk-primary); color: #fff; }
+.btn-tk:hover, .btn-primary:hover, .btn-tk:focus { background: var(--tk-dark); border-color: var(--tk-dark); color: #fff; }
+.btn-outline-tk { border: 1.5px solid var(--tk-primary); color: var(--tk-primary); background: #fff; }
+.btn-outline-tk:hover { background: var(--tk-primary); color: #fff; }
+.btn-outline-primary { --bs-btn-color: var(--tk-primary); --bs-btn-border-color: var(--tk-primary); --bs-btn-hover-bg: var(--tk-primary); --bs-btn-hover-border-color: var(--tk-primary); }
+.form-control:focus, .form-select:focus { border-color: var(--tk-primary-2); box-shadow: 0 0 0 .2rem rgba(91, 46, 224, .15); }
+
+/* Navbar putih */
+.navbar-tk { background: #fff; box-shadow: 0 1px 0 rgba(30, 27, 75, .08); }
+.navbar-tk .navbar-brand { color: var(--tk-navy); font-weight: 800; letter-spacing: .5px; }
+.navbar-tk .brand-icon { display: inline-flex; width: 34px; height: 34px; border-radius: 10px; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, var(--tk-primary), var(--tk-primary-2)); color: #fff; margin-right: .35rem; }
+.navbar-tk .nav-link { color: #374151; font-weight: 500; padding: .5rem .9rem !important; }
+.navbar-tk .nav-link:hover { color: var(--tk-primary); }
+.navbar-tk .nav-link.active { color: var(--tk-primary); font-weight: 600; box-shadow: inset 0 -2px 0 var(--tk-primary); }
+.navbar-tk .icon-btn { color: #374151; font-size: 1.1rem; }
+
+/* Hero */
+.hero-tk { position: relative; overflow: hidden; color: #fff; padding: 4.5rem 0 7rem;
+    background: radial-gradient(circle at 85% 20%, rgba(255, 255, 255, .12), transparent 40%),
+                linear-gradient(120deg, var(--tk-dark) 0%, #4320C4 45%, var(--tk-primary-2) 100%); }
+.hero-tk h1 { color: #fff; font-weight: 800; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.15; }
+.hero-tk .lead { color: rgba(255, 255, 255, .85); font-size: 1.05rem; }
+.hero-badge { display: inline-flex; gap: .4rem; align-items: center; background: rgba(255, 255, 255, .15); border: 1px solid rgba(255, 255, 255, .25);
+    border-radius: 999px; padding: .35rem .9rem; font-size: .85rem; }
+.hero-tk .btn-hero { background: var(--tk-primary); border: 2px solid rgba(255, 255, 255, .35); color: #fff; padding: .8rem 1.4rem; }
+.hero-tk .btn-hero:hover { background: #fff; color: var(--tk-primary); }
+.hero-tk .btn-hero-outline { border: 2px solid #fff; color: #fff; padding: .8rem 1.4rem; background: transparent; }
+.hero-tk .btn-hero-outline:hover { background: #fff; color: var(--tk-primary); }
+.hero-feature { display: flex; gap: .7rem; align-items: flex-start; }
+.hero-feature .ic { flex: 0 0 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, .15); display: flex; align-items: center;
+    justify-content: center; color: var(--tk-accent); font-size: 1.2rem; }
+.hero-feature strong { display: block; font-size: .95rem; }
+.hero-feature small { color: rgba(255, 255, 255, .75); font-size: .8rem; }
+.hero-wave { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 90px; }
+.hero-dots { position: absolute; width: 120px; height: 120px; opacity: .35;
+    background-image: radial-gradient(#fff 1.5px, transparent 1.5px); background-size: 14px 14px; }
+
+/* Ilustrasi hero: HP + kartu tiket miring (dibuat dengan CSS, tanpa gambar eksternal) */
+.hero-art { position: relative; height: 420px; }
+.hero-art .phone { position: absolute; left: 50%; top: 10px; transform: translateX(-50%) rotate(-4deg); width: 210px; height: 400px;
+    background: #111827; border-radius: 34px; padding: 12px; box-shadow: 0 30px 60px rgba(0, 0, 0, .35); z-index: 3; }
+.hero-art .screen { background: #fff; border-radius: 24px; height: 100%; padding: 22px 16px; text-align: center; color: var(--tk-navy); }
+.hero-art .screen .brand { font-weight: 800; color: var(--tk-primary); }
+.hero-art .qr { width: 130px; height: 130px; margin: 18px auto 12px; border-radius: 10px; padding: 8px; border: 3px solid var(--tk-primary);
+    background: conic-gradient(#111 25%, #fff 0 50%, #111 0 75%, #fff 0) 0 0 / 22px 22px; }
+.hero-art .tcard { position: absolute; width: 190px; border-radius: 16px; color: #fff; padding: 14px 16px; box-shadow: 0 18px 40px rgba(0, 0, 0, .3); }
+.hero-art .tcard .barcode { height: 26px; margin-top: 10px; border-radius: 4px;
+    background: repeating-linear-gradient(90deg, #fff 0 2px, transparent 2px 4px, #fff 4px 5px, transparent 5px 8px); opacity: .9; }
+.hero-art .t1 { left: 0; top: 40px; transform: rotate(-12deg); background: linear-gradient(135deg, #F97316, #EC4899); z-index: 2; }
+.hero-art .t2 { right: -30px; top: 60px; transform: rotate(10deg); background: linear-gradient(135deg, #0EA5E9, #6366F1); z-index: 4; }
+.hero-art .t3 { right: 20px; bottom: 10px; transform: rotate(-6deg); background: linear-gradient(135deg, #10B981, #059669); z-index: 4; }
+
+/* Section & pill filter kategori */
+.section-title { font-weight: 800; color: var(--tk-navy); }
+.pill-tk { display: inline-flex; align-items: center; gap: .4rem; border: 1px solid #E5E7EB; background: #fff; color: #374151; border-radius: 999px;
+    padding: .45rem 1rem; font-size: .9rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.pill-tk:hover { border-color: var(--tk-primary); color: var(--tk-primary); }
+.pill-tk.active { background: var(--tk-primary); border-color: var(--tk-primary); color: #fff; }
+.pill-scroll { display: flex; gap: .5rem; overflow-x: auto; padding-bottom: .25rem; }
+
+/* Kartu event (foto + judul overlay, badge, hati, harga, Beli Tiket) */
+.card { border: 0; border-radius: 1rem; box-shadow: 0 4px 18px rgba(30, 27, 75, .07); }
+.event-card { overflow: hidden; transition: transform .15s ease, box-shadow .15s ease; }
+.event-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(30, 27, 75, .14); }
+.event-media { position: relative; height: 190px; overflow: hidden; }
+.event-media img, .event-media .ph { width: 100%; height: 100%; object-fit: cover; }
+.event-media .ph { display: flex; align-items: center; justify-content: center; font-size: 3.5rem; color: rgba(255, 255, 255, .35); }
+.event-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 35%, rgba(0, 0, 0, .75) 100%); }
+.event-media .title { position: absolute; left: 14px; right: 14px; bottom: 12px; z-index: 2; color: #fff; font-weight: 800; font-size: 1.15rem;
+    line-height: 1.25; margin: 0; text-shadow: 0 2px 6px rgba(0, 0, 0, .35); }
+.event-media .tag { position: absolute; top: 12px; left: 12px; z-index: 2; border-radius: 999px; padding: .25rem .65rem; font-size: .75rem; font-weight: 700; color: #fff; }
+.tag-hot { background: linear-gradient(90deg, #F97316, #EF4444); }
+.tag-new { background: #10B981; }
+.event-media .fav { position: absolute; top: 10px; right: 10px; z-index: 3; width: 34px; height: 34px; border-radius: 50%; border: 0;
+    background: rgba(255, 255, 255, .9); color: #EF4444; display: flex; align-items: center; justify-content: center; }
+.event-card .meta { font-size: .85rem; color: #6B7280; margin-bottom: .3rem; }
+.event-card .meta i { color: var(--tk-primary); }
+.event-card .price-label { font-size: .75rem; color: #6B7280; }
+.event-card .price { font-weight: 800; color: var(--tk-dark); font-size: 1.1rem; }
+.ph-0 { background: linear-gradient(135deg, #4C1D95, #DB2777); }
+.ph-1 { background: linear-gradient(135deg, #1E3A8A, #7C3AED); }
+.ph-2 { background: linear-gradient(135deg, #B45309, #F59E0B); }
+.ph-3 { background: linear-gradient(135deg, #065F46, #10B981); }
+.ph-4 { background: linear-gradient(135deg, #0F172A, #6366F1); }
+
+/* Cara beli (alur customer 1-6) & bantuan */
+.step-card { text-align: center; padding: 1.5rem 1rem; height: 100%; }
+.step-card .num { width: 54px; height: 54px; border-radius: 50%; margin: 0 auto .8rem; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, var(--tk-primary), var(--tk-primary-2)); color: #fff; font-size: 1.4rem; position: relative; }
+.step-card .num span { position: absolute; top: -6px; right: -6px; background: var(--tk-accent); color: var(--tk-navy); width: 22px; height: 22px;
+    border-radius: 50%; font-size: .75rem; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.step-card h6 { font-weight: 700; color: var(--tk-navy); }
+.accordion-button:not(.collapsed) { color: var(--tk-primary); background: #F3EEFF; }
+.footer-tk { background: var(--tk-navy); color: rgba(255, 255, 255, .7); }
+.footer-tk a { color: rgba(255, 255, 255, .85); text-decoration: none; }
+
+/* Halaman lain (dashboard, admin) */
+.poster { height: 180px; object-fit: cover; background: #ddd6fe; }
+.table thead th { color: var(--tk-navy); }
