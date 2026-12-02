@@ -25,19 +25,6 @@ Batasan yang perlu kamu tahu:
 - **Payment gateway asli** (Midtrans/Xendit) belum diintegrasikan karena butuh akun sandbox. Penggantinya simulator yang memakai jalur webhook yang sama.
 - **Email** baru terkirim kalau SMTP diisi di `.env` (contoh Mailtrap ada di `env.example`). Tanpa SMTP, aplikasi tetap jalan dan error dicatat di log.
 
----|---|---|
-| Authentication (FR-001..003) | ✅ | Register, login, logout. Login dibatasi 5x/menit per IP |
-| Lupa password (FR-004) | ❌ | Butuh layanan email. Prioritas Medium |
-| User management + RBAC (FR-005..007) | ✅ | 4 role, aktif/nonaktif akun |
-| Event management (FR-008..017) | ✅ | CRUD, upload poster, publish, arsip (soft delete), pencarian + filter |
-| Ticket management (FR-018..025) | ✅ | Harga, kuota, periode jual, maks/order, aktif/nonaktif, sisa stok |
-| Booking (FR-026..035) | ✅ | Reservasi stok atomik, batas bayar 15 menit, auto-expire |
-| Payment (FR-036..044) | ✅ (simulasi) | Gateway **disimulasikan**, tapi alur webhook-nya asli: signature HMAC, idempotency, log |
-| E-Ticket (FR-045..051) | ✅ kecuali email | QR + PDF. Kirim email (FR-050, Medium) belum |
-| QR Validation (FR-052..060) | ✅ | Scan kamera (html5-qrcode) atau input manual, check-in atomik |
-| Reporting (FR-061..068) | ✅ | PDF (Dompdf) dan CSV (bisa dibuka Excel), plus dashboard Chart.js |
-
-Excel asli (.xlsx) bisa ditambah pakai PhpSpreadsheet. Saya pilih CSV dulu karena tanpa dependency tambahan dan tetap bisa dibuka di Excel.
 
 ---
 
