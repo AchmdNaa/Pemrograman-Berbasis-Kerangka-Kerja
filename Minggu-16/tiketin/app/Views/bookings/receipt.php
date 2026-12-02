@@ -2,7 +2,7 @@
 <html><head><meta charset="utf-8">
 <style>
     body { font-family: DejaVu Sans, sans-serif; font-size: 11px; color:#0f172a; }
-    .head { background:#123B72; color:#fff; padding:12px; }
+    .head { background:#5B2EE0; color:#fff; padding:12px; }
     table { width:100%; border-collapse: collapse; } td, th { padding:4px 6px; border-bottom:1px solid #e2e8f0; text-align:left; }
     .r { text-align:right; }
 </style></head>

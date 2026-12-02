@@ -3,14 +3,20 @@
 <div class="row g-4">
     <div class="col-lg-7">
         <div class="card">
-            <?php if ($event['poster']): ?><img src="<?= base_url('uploads/posters/' . esc($event['poster'], 'url')) ?>" class="card-img-top" style="max-height:360px;object-fit:cover" alt=""><?php endif ?>
+            <div class="event-media" style="height:300px;border-radius:1rem 1rem 0 0">
+                <?php if ($event['poster']): ?>
+                    <img src="<?= base_url('uploads/posters/' . esc($event['poster'], 'url')) ?>" alt="Poster <?= esc($event['event_name'], 'attr') ?>">
+                <?php else: ?>
+                    <div class="ph ph-<?= (int) $event['id'] % 5 ?>"><i class="bi bi-<?= category_icon($event['category_name']) ?>"></i></div>
+                <?php endif ?>
+                <span class="tag" style="background:var(--tk-accent);color:var(--tk-navy)"><?= esc($event['category_name']) ?></span>
+                <h2 class="title" style="font-size:2rem"><?= esc($event['event_name']) ?></h2>
+            </div>
             <div class="card-body">
-                <span class="badge text-bg-warning"><?= esc($event['category_name']) ?></span>
-                <h2 class="mt-2"><?= esc($event['event_name']) ?></h2>
                 <p class="text-muted">
-                    <i class="bi bi-calendar"></i> <?= esc(date('l, d M Y', strtotime($event['event_date']))) ?> &middot;
+                    <i class="bi bi-calendar-event text-tk"></i> <?= esc(tgl_id($event['event_date'])) ?> &middot;
                     <?= esc(substr($event['start_time'], 0, 5)) ?><?= $event['end_time'] ? ' - ' . esc(substr($event['end_time'], 0, 5)) : '' ?><br>
-                    <i class="bi bi-geo-alt"></i> <?= esc($event['venue']) ?>, <?= esc($event['address']) ?>
+                    <i class="bi bi-geo-alt text-tk"></i> <?= esc($event['venue']) ?>, <?= esc($event['address']) ?>
                 </p>
                 <?php /* nl2br(esc()) : escape DULU baru ubah newline -> aman dari XSS */ ?>
                 <p><?= nl2br(esc($event['description'])) ?></p>

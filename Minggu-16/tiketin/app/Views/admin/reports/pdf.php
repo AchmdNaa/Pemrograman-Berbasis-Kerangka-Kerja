@@ -3,7 +3,7 @@
 <style>
     body { font-family: DejaVu Sans, sans-serif; font-size: 10px; }
     table { width:100%; border-collapse: collapse; }
-    th { background:#123B72; color:#fff; } th, td { border:1px solid #cbd5e1; padding:4px; }
+    th { background:#5B2EE0; color:#fff; } th, td { border:1px solid #cbd5e1; padding:4px; }
 </style></head>
 <body>
 <h2 style="margin:0">TIKETIN &middot; <?= esc($title) ?></h2>

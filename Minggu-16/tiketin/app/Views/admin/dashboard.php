@@ -63,7 +63,7 @@
     const daily = <?= json_encode($stats['daily'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
     new Chart(document.getElementById('chart'), {
         type: 'bar',
-        data: { labels: daily.map(d => d.d), datasets: [{ label: 'Pendapatan (Rp)', data: daily.map(d => +d.revenue), backgroundColor: '#2563EB' }] },
+        data: { labels: daily.map(d => d.d), datasets: [{ label: 'Pendapatan (Rp)', data: daily.map(d => +d.revenue), backgroundColor: '#5B2EE0', borderRadius: 6, maxBarThickness: 48 }] },
         options: { plugins: { legend: { display: false } } }
     });
 </script>
