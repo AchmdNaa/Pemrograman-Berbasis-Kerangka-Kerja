@@ -22,3 +22,4 @@ Repositori kumpulan tugas dan praktikum mata kuliah Pemrograman Berbasis Kerangk
 | 13 | Quiz CodeIgniter — Aplikasi Pemesanan Tiket Bus (TiketBus) | [Minggu-13](Minggu-13) |
 | 14 | Framework Laravel · CRUD Laravel 1 & 2 — Data Siswa | [Minggu-14](Minggu-14) |
 | 15 | Latihan Studi Kasus Laravel — Aplikasi Kasir (KasirKu) | [Minggu-15](Minggu-15) |
+| 16 | Latihan Web Framework CodeIgniter 4 — Pemesanan Tiket Online (TIKETIN) | [Minggu-16](Minggu-16) |

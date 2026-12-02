@@ -1,0 +1,6 @@
+# Folder upload TIDAK boleh mengeksekusi script (cegah upload web shell)
+<FilesMatch "\.(php|phtml|php\d|phar|pl|py|cgi|sh)$">
+    Require all denied
+</FilesMatch>
+Options -Indexes -ExecCGI
+php_flag engine off
