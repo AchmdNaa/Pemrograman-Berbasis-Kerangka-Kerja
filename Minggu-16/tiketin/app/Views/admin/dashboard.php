@@ -35,7 +35,9 @@
 <?= $this->section('scripts') ?>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 <script>
-    // json_encode + JSON_HEX_* -> aman disisipkan ke <script> (cegah XSS via "</script>")
+    // json_encode + JSON_HEX_TAG mengubah < dan > jadi \u003C / \u003E, jadi data dari DB
+    // tidak bisa menutup tag script lebih awal (cegah XSS). Catatan: komentar JS pun tidak boleh
+    // berisi teks penutup tag script, karena HTML parser memotong di situ.
     const daily = <?= json_encode($stats['daily'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
     new Chart(document.getElementById('chart'), {
         type: 'bar',
