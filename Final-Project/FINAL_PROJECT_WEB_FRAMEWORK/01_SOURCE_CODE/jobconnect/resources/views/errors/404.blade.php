@@ -1,0 +1,5 @@
+@extends('errors.layout')
+@section('code', '404')
+@section('icon', 'signpost-split')
+@section('heading', 'Halaman tidak ditemukan')
+@section('text', 'Halaman yang Anda cari tidak ada, sudah dihapus, atau belum dipublikasikan.')

@@ -1,0 +1,10 @@
+{
+  "kelas": "PBKK D 2026",
+  "dosen": "[Nama Dosen Pengampu]",
+  "tahun": "2026",
+  "anggota": [
+    {"nama": "Achmad Najwa", "nim": "5025231265", "peran": "Ketua · Backend & Database", "tugas": "Perancangan database (ERD, migration, seeder), model Eloquent, service lamaran, policy & middleware role, laporan admin"},
+    {"nama": "[Nama Anggota 2]", "nim": "[NIM]", "peran": "Frontend & UI/UX", "tugas": "Desain antarmuka Bootstrap 5, layout publik & panel, halaman lowongan, dashboard, tampilan responsif"},
+    {"nama": "[Nama Anggota 3]", "nim": "[NIM]", "peran": "Dokumentasi & Pengujian", "tugas": "Use case & activity diagram, skenario pengujian black-box, screenshot, laporan, naskah video demo"}
+  ]
+}

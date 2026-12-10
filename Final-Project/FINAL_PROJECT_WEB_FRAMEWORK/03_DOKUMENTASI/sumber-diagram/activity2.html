@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#fff;font-family:"Segoe UI",Helvetica,Arial,sans-serif}</style></head><body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+const DATA = window.DIAGRAM;
+</script>
+<script src="activity-data2.js"></script>
+<script>
+const D=window.DIAGRAM, LW=480, TOP=120, X0=30;
+const W=X0*2+LW*D.lanes.length, H=D.height;
+const s=document.getElementById('s'); s.setAttribute('width',W); s.setAttribute('height',H);
+let o=`<defs><marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>`;
+o+=`<text x="${W/2}" y="44" text-anchor="middle" font-size="26" font-weight="700" fill="#0f172a">${D.title}</text>`;
+o+=`<text x="${W/2}" y="72" text-anchor="middle" font-size="14" fill="#64748b">${D.subtitle}</text>`;
+D.lanes.forEach((l,i)=>{const x=X0+i*LW;o+=`<rect x="${x}" y="${TOP-30}" width="${LW}" height="${H-TOP}" fill="${l[1]}" fill-opacity=".06" stroke="#94a3b8"/><rect x="${x}" y="${TOP-30}" width="${LW}" height="44" fill="${l[1]}"/><text x="${x+LW/2}" y="${TOP-2}" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">${l[0]}</text>`;});
+const N={};
+for(const n of D.nodes){const cx=X0+n.lane*LW+LW/2+(n.dx||0);const cy=n.y;let w=n.w||300,h=n.h||(n.t&&n.t.split('|').length>2?70:54);
+ if(n.type==='start'){o+=`<circle cx="${cx}" cy="${cy}" r="16" fill="#0f172a"/>`;w=h=32;}
+ else if(n.type==='end'){o+=`<circle cx="${cx}" cy="${cy}" r="18" fill="#fff" stroke="#0f172a" stroke-width="2.5"/><circle cx="${cx}" cy="${cy}" r="11" fill="#0f172a"/>`;w=h=36;}
+ else if(n.type==='dec'){w=n.w||260;h=n.h||84;o+=`<polygon points="${cx},${cy-h/2} ${cx+w/2},${cy} ${cx},${cy+h/2} ${cx-w/2},${cy}" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>`;}
+ else if(n.type==='bar'){w=n.w||300;h=8;o+=`<rect x="${cx-w/2}" y="${cy-4}" width="${w}" height="8" rx="3" fill="#0f172a"/>`;}
+ else {o+=`<rect x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}" rx="16" fill="#fff" stroke="${D.lanes[n.lane][1]}" stroke-width="2"/>`;}
+ if(n.t){const ls=n.t.split('|');ls.forEach((l,i)=>o+=`<text x="${cx}" y="${cy+5+(i-(ls.length-1)/2)*17}" text-anchor="middle" font-size="${n.type==='dec'?13:14}" fill="#0f172a">${l}</text>`);}
+ N[n.id]={x:cx,y:cy,w,h,type:n.type};}
+function port(n,side){const k=N[n];return side==='b'?{x:k.x,y:k.y+k.h/2}:side==='t'?{x:k.x,y:k.y-k.h/2}:side==='l'?{x:k.x-k.w/2,y:k.y}:{x:k.x+k.w/2,y:k.y};}
+for(const e of D.edges){const [a,as,b,bs,via,label,lp]=e;const p=port(a,as),q=port(b,bs);const pts=[p];let c=p;
+ for(const v of (via||[])){if(v.x!==undefined){c={x:typeof v.x==='string'?N[v.x].x:v.x,y:c.y};}else{c={x:c.x,y:v.y};}pts.push(c);}
+ if(bs==='t'||bs==='b'){if(c.x!==q.x)pts.push({x:q.x,y:c.y});} else {if(c.y!==q.y)pts.push({x:c.x,y:q.y});}
+ pts.push(q);
+ o+=`<polyline points="${pts.map(p=>p.x+','+p.y).join(' ')}" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#a)"/>`;
+ if(label){const L=lp||pts[0];o+=`<text x="${L.x+(lp?0:8)}" y="${L.y+(lp?0:18)}" font-size="13" font-weight="600" fill="#b45309">${label}</text>`;}}
+s.innerHTML=o;
+</script></body></html>

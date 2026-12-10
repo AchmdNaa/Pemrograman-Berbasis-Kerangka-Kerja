@@ -1,0 +1,5 @@
+@extends('errors.layout')
+@section('code', '403')
+@section('icon', 'shield-lock')
+@section('heading', 'Akses ditolak')
+@section('text', 'Anda tidak memiliki izin untuk membuka halaman atau data ini.')

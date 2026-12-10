@@ -1,0 +1,84 @@
+@page { size: A4; margin: 3cm 3cm 3cm 4cm;
+  @bottom-center { content: counter(page); font-family: "Liberation Serif", "Times New Roman", serif; font-size: 11pt; } }
+@page cover { margin: 2.5cm 2.5cm; @bottom-center { content: none; } }
+@page front { @bottom-center { content: counter(page, lower-roman); } }
+@page bab:first { @bottom-center { content: counter(page); } }
+section.cover { page: cover; break-after: page; }
+section.front { page: front; break-after: page; }
+
+section.bab { page: bab; break-before: page; }
+section.bab.first { counter-reset: page 1; }
+@page bab:first { counter-increment: none; }
+
+html { font-family: "Liberation Serif", "Times New Roman", serif; font-size: 12pt; line-height: 1.5; color: #000; }
+body { margin: 0; }
+p { text-align: justify; margin: 0 0 8pt; text-indent: 1cm; }
+li p, td p { text-indent: 0; }
+ul, ol { margin: 0 0 8pt; padding-left: 1.1cm; text-align: justify; }
+li { margin-bottom: 2pt; }
+code { font-family: "Liberation Mono", monospace; font-size: 9.5pt; background: #f3f4f6; padding: 0 2px; }
+h1 { text-align: center; font-size: 14pt; font-weight: bold; margin: 0 0 24pt; line-height: 1.4; string-set: chapter content(text); }
+h1 span { display: block; }
+h2 { font-size: 12pt; margin: 14pt 0 6pt; break-after: avoid; }
+h3 { font-size: 12pt; font-weight: bold; font-style: normal; margin: 10pt 0 4pt; break-after: avoid; }
+.center { text-align: center; text-indent: 0; } .small { font-size: 10pt; }
+.sign { text-align: right; text-indent: 0; margin-top: 30pt; }
+
+/* sampul */
+.cover { text-align: center; font-family: "Liberation Serif", serif; }
+.cover .c1 { font-size: 16pt; font-weight: bold; margin-top: 10pt; }
+.cover .c2 { font-size: 15pt; font-weight: bold; }
+.cover .c3 { font-size: 13pt; margin-bottom: 26pt; }
+.cover .ctitle { font-size: 30pt; font-weight: bold; color: #0f766e; font-family: "Liberation Sans", sans-serif; }
+.cover .csub { font-size: 14pt; font-style: italic; margin-bottom: 26pt; }
+.cover .cmark { display: flex; justify-content: center; margin-bottom: 26pt; }
+.cover .cicon { width: 110px; height: 110px; border-radius: 26px; background: linear-gradient(135deg, #0d9488, #0ea5e9); color: #fff; font: bold 64px/110px "Liberation Sans", sans-serif; }
+.cover .cby { font-size: 12pt; margin-bottom: 6pt; }
+.cover table.cmem { margin: 0 auto 20pt; border-collapse: collapse; font-size: 12pt; }
+.cover table.cmem td { padding: 2pt 14pt; text-align: left; }
+.cover .cdos { font-size: 12pt; margin-bottom: 36pt; }
+.cover .cinst { font-size: 13pt; font-weight: bold; line-height: 1.5; }
+
+/* daftar isi */
+nav.toc a, nav.tof a { display: flex; align-items: flex-end; color: #000; text-decoration: none; line-height: 1.6; }
+nav.toc a::after, nav.tof a::after { content: target-counter(attr(href), page); padding-left: 4pt; }
+nav.toc a .dots, nav.tof a .dots { flex: 1; border-bottom: 1.2pt dotted #555; margin: 0 2pt 5pt 4pt; }
+nav.toc a .tt, nav.tof a .tt { max-width: 85%; }
+nav.toc a.toc-h1 { font-weight: bold; margin-top: 6pt; }
+nav.toc a.toc-h2 { padding-left: 0.8cm; }
+nav.toc a.toc-h3 { padding-left: 1.6cm; font-size: 11pt; }
+nav.tof a { font-size: 11pt; }
+
+/* gambar & tabel */
+figure { margin: 10pt 0 12pt; text-align: center; break-inside: avoid; }
+figure img { max-width: 100%; max-height: 17cm; object-fit: contain; border: 0.5pt solid #cbd5e1; }
+figcaption { font-size: 10.5pt; margin-top: 4pt; text-align: center; }
+.tbl { margin: 8pt 0 12pt; }
+.tcap { text-align: center; font-size: 10.5pt; margin-bottom: 4pt; break-after: avoid; }
+table { width: 100%; border-collapse: collapse; font-size: 10.5pt; line-height: 1.3; }
+table.small { font-size: 9.5pt; }
+table.test { font-size: 9pt; }
+th, td { border: 0.6pt solid #555; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+th { background: #e6f4f1; font-weight: bold; text-align: center; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+
+.ok { color: #15803d; font-weight: bold; } .bad { color: #b91c1c; font-weight: bold; }
+.row4 { display: flex; gap: 8pt; break-inside: avoid; }
+.row4 figure { flex: 1; margin: 6pt 0; }
+.row4 img { max-height: 9cm; }
+.row4 figcaption { font-size: 9pt; }
+
+/* kode */
+.code { margin: 6pt 0 10pt; border: 0.6pt solid #cbd5e1; border-radius: 4pt; overflow: hidden; }
+.code .cfile { background: #0f172a; color: #e2e8f0; font: 8.5pt "Liberation Mono", monospace; padding: 3pt 6pt; break-after: avoid; }
+.code pre { margin: 0; padding: 5pt 7pt; background: #f8fafc; font: 8.3pt/1.35 "Liberation Mono", monospace; white-space: pre-wrap; word-break: break-word; }
+
+/* arsitektur */
+.arch { display: flex; align-items: center; justify-content: center; gap: 4pt; margin: 10pt 0 2pt; }
+.arch .ab { border: 1pt solid #0d9488; border-radius: 6pt; padding: 6pt; text-align: center; font: bold 9.5pt "Liberation Sans", sans-serif; background: #f0fdfa; width: 2.6cm; }
+.arch .ab small { font-weight: normal; font-size: 7.5pt; color: #334155; }
+.arch .aa { font-size: 14pt; color: #0f766e; }
+ol.ref li { text-align: left; margin-bottom: 6pt; }
+h2.nonum { margin-top: 10pt; }
+table.center-last td { text-align: center; } table.center-last td:first-child, table.center-last td:nth-child(2), table.center-last td:nth-child(3) { text-align: left; }

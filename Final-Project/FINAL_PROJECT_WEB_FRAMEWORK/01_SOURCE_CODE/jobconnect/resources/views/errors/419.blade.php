@@ -1,0 +1,5 @@
+@extends('errors.layout')
+@section('code', '419')
+@section('icon', 'clock-history')
+@section('heading', 'Sesi kedaluwarsa')
+@section('text', 'Halaman terlalu lama dibiarkan terbuka. Muat ulang halaman lalu coba lagi.')

@@ -1,0 +1,2890 @@
+{
+ "sources": {
+  "esco": "ESCO v1.2.1 (European Commission) — https://esco.ec.europa.eu — \"This service uses the ESCO classification of the European Commission.\"",
+  "onet": "O*NET 31.0 Database, U.S. Department of Labor/ETA — CC BY 4.0 — https://www.onetcenter.org/database.html"
+ },
+ "skills": [
+  {
+   "name": "Python",
+   "category": "programming",
+   "type": "hard",
+   "esco_label": "Python (computer programming)",
+   "esco_uri": "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d",
+   "esco_transversal": false,
+   "esco_match": "exact",
+   "onet_example": "Python",
+   "onet_occupations": 132,
+   "onet_hot": true,
+   "demand_score": 132,
+   "demand_pct": 95
+  },
+  {
+   "name": "Java",
+   "category": "programming",
+   "type": "hard",
+   "esco_label": "Java (computer programming)",
+   "esco_uri": "http://data.europa.eu/esco/skill/19a8293b-8e95-4de3-983f-77484079c389",
+   "esco_transversal": false,
+   "esco_match": "exact",
+   "onet_example": "Oracle Java",
+   "onet_occupations": 99,
+   "onet_hot": true,
+   "demand_score": 99,
+   "demand_pct": 91
+  },
+  {
+   "name": "JavaScript",
+   "category": "programming",
+   "type": "hard",
+   "esco_label": "JavaScript",
+   "esco_uri": "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7",
+   "esco_transversal": false,
+   "esco_match": "exact",
+   "onet_example": "JavaScript",
+   "onet_occupations": 84,
+   "onet_hot": true,
+   "demand_score": 84,
+   "demand_pct": 89
+  },
+  {
+   "name": "TypeScript",
+   "category": "programming",
+   "type": "hard",
+   "esco_label": "TypeScript",
+   "esco_uri": "http://data.europa.eu/esco/skill/867137fb-ff1b-4ca3-99f3-cb6969aa2c68",
+   "esco_transversal": false,
+   "esco_match": "exact",
+   "onet_example": "TypeScript",
+   "onet_occupations": 8,
+   "onet_hot": true,
+   "demand_score": 8,
+   "demand_pct": 52
+  },
+  {
+   "name": "PHP",
+   "category": "programming",
+   "type": "hard",
+   "esco_label": "PHP",
+   "esco_uri": "http://data.europa.eu/esco/skill/4350c38d-0fe9-4ca7-bab9-40ed7f72b04f",
+   "esco_transversal": false,
+   "esco_match": "exact",
+   "onet_example": "PHP",
+   "onet_occupations": 47,
+   "onet_hot": true,
+   "demand_score": 47,
+   "demand_pct": 79
+  },
+  {
+   "name": "Kotlin",
+   "category": "programming",
+   "type": "hard",
+   "esco_label": "mobile device software frameworks",
+   "esco_uri": "http://data.europa.eu/esco/skill/b8c01891-e3df-4a4b-948d-95b45e1788f5",
+   "esco_transversal": false,
+   "esco_match": "broader",
+   "onet_example": "Kotlin",
+   "onet_occupations": 2,
+   "onet_hot": false,
+   "demand_score": 2,
+   "demand_pct": 43
+  },
+  {
+   "name": "Go",
+   "category": "programming",
+   "type": "hard",
+   "esco_label": null,
+   "esco_uri": null,
+   "esco_transversal": false,
+   "esco_match": "none",
+   "onet_example": "Go",
+   "onet_occupations": 28,
+   "onet_hot": true,
+   "demand_score": 28,
+   "demand_pct": 73
+  },
+  {
+   "name": "HTML & CSS",
+   "category": "programming",
+   "type": "hard",
+   "esco_label": "CSS",
+   "esco_uri": "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777",
+   "esco_transversal": false,
+   "esco_match": "broader",
+   "onet_example": "Hypertext markup language HTML",
+   "onet_occupations": 78,
+   "onet_hot": true,
+   "demand_score": 78,
+   "demand_pct": 86
+  },
+  {
+   "name": "Laravel",
+   "category": "programming",
+   "type": "hard",
+   "esco_label": "PHP",
+   "esco_uri": "http://data.europa.eu/esco/skill/4350c38d-0fe9-4ca7-bab9-40ed7f72b04f",
+   "esco_transversal": false,
+   "esco_match": "broader",
+   "onet_example": null,
+   "onet_occupations": 0,
+   "onet_hot": false,
+   "demand_score": 0,
+   "demand_pct": 0
+  },
+  {
+   "name": "React",
+   "category": "programming",
+   "type": "hard",
+   "esco_label": null,
+   "esco_uri": null,
+   "esco_transversal": false,
+   "esco_match": "none",
+   "onet_example": "React",
+   "onet_occupations": 16,
+   "onet_hot": true,
+   "demand_score": 16,
+   "demand_pct": 61
+  },
+  {
+   "name": "Node.js",
+   "category": "programming",
+   "type": "hard",
+   "esco_label": null,
+   "esco_uri": null,
+   "esco_transversal": false,
+   "esco_match": "none",
+   "onet_example": "Node.js",
+   "onet_occupations": 24,
+   "onet_hot": true,
+   "demand_score": 24,
+   "demand_pct": 68
+  },
+  {
+   "name": "Git",
+   "category": "programming",
+   "type": "hard",
+   "esco_label": "tools for software configuration management",
+   "esco_uri": "http://data.europa.eu/esco/skill/9d2e926f-53d9-41f5-98f3-19dfaa687f3f",
+   "esco_transversal": false,
+   "esco_match": "broader",
+   "onet_example": "Git",
+   "onet_occupations": 47,
+   "onet_hot": true,
+   "demand_score": 47,
+   "demand_pct": 79
+  },
+  {
+   "name": "REST API",
+   "category": "programming",
+   "type": "hard",
+   "esco_label": "web services",
+   "esco_uri": "http://data.europa.eu/esco/skill/f84a433f-34f1-4083-b0a3-24802623509c",
+   "esco_transversal": false,
+   "esco_match": "exact",
+   "onet_example": null,
+   "onet_occupations": 0,
+   "onet_hot": false,
+   "demand_score": 0,
+   "demand_pct": 0
+  },
+  {
+   "name": "Flutter",
+   "category": "programming",
+   "type": "hard",
+   "esco_label": "mobile device software frameworks",
+   "esco_uri": "http://data.europa.eu/esco/skill/b8c01891-e3df-4a4b-948d-95b45e1788f5",
+   "esco_transversal": false,
+   "esco_match": "broader",
+   "onet_example": null,
+   "onet_occupations": 0,
+   "onet_hot": false,
+   "demand_score": 0,
+   "demand_pct": 0
+  },
+  {
+   "name": "Software Testing",
+   "category": "programming",
+   "type": "hard",
+   "esco_label": "execute software tests",
+   "esco_uri": "http://data.europa.eu/esco/skill/913e7e83-b8f8-4574-b1ca-1b38f3fd974a",
+   "esco_transversal": false,
+   "esco_match": "exact",
+   "onet_example": "Selenium",
+   "onet_occupations": 22,
+   "onet_hot": true,
+   "demand_score": 22,
+   "demand_pct": 64
+  },
+  {
+   "name": "SQL",
+   "category": "data_analytics",
+   "type": "hard",
+   "esco_label": "SQL",
+   "esco_uri": "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742",
+   "esco_transversal": false,
+   "esco_match": "exact",
+   "onet_example": "Structured query language SQL",
+   "onet_occupations": 151,
+   "onet_hot": true,
+   "demand_score": 151,
+   "demand_pct": 97
+  },
+  {
+   "name": "Excel",
+   "category": "data_analytics",
+   "type": "hard",
+   "esco_label": "use spreadsheets software",
+   "esco_uri": "http://data.europa.eu/esco/skill/1973c966-f236-40c9-b2d4-5d71a89019be",
+   "esco_transversal": false,
+   "esco_match": "broader",
+   "onet_example": "Microsoft Excel",
+   "onet_occupations": 859,
+   "onet_hot": true,
+   "demand_score": 859,
+   "demand_pct": 99
+  },
+  {
+   "name": "Statistika",
+   "category": "data_analytics",
+   "type": "hard",
+   "esco_label": "statistics",
+   "esco_uri": "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833",
+   "esco_transversal": false,
+   "esco_match": "exact",
+   "onet_example": null,
+   "onet_occupations": 0,
+   "onet_hot": false,
+   "demand_score": 0,
+   "demand_pct": 0
+  },
+  {
+   "name": "Pandas",
+   "category": "data_analytics",
+   "type": "hard",
+   "esco_label": null,
+   "esco_uri": null,
+   "esco_transversal": false,
+   "esco_match": "none",
+   "onet_example": "pandas",
+   "onet_occupations": 2,
+   "onet_hot": false,
+   "demand_score": 2,
+   "demand_pct": 43
+  },
+  {
+   "name": "Power BI",
+   "category": "data_analytics",
+   "type": "hard",
+   "esco_label": "data visualisation software",
+   "esco_uri": "http://data.europa.eu/esco/skill/65e58886-bd1e-4c5b-8ca5-8d9b353c8aa1",
+   "esco_transversal": false,
+   "esco_match": "broader",
+   "onet_example": "Microsoft Power BI",
+   "onet_occupations": 25,
+   "onet_hot": true,
+   "demand_score": 25,
+   "demand_pct": 70
+  },
+  {
+   "name": "Tableau",
+   "category": "data_analytics",
+   "type": "hard",
+   "esco_label": "data visualisation software",
+   "esco_uri": "http://data.europa.eu/esco/skill/65e58886-bd1e-4c5b-8ca5-8d9b353c8aa1",
+   "esco_transversal": false,
+   "esco_match": "broader",
+   "onet_example": "Tableau",
+   "onet_occupations": 73,
+   "onet_hot": true,
+   "demand_score": 73,
+   "demand_pct": 84
+  },
+  {
+   "name": "Data Visualization",
+   "category": "data_analytics",
+   "type": "hard",
+   "esco_label": "deliver visual presentation of data",
+   "esco_uri": "http://data.europa.eu/esco/skill/c3e36d05-8ae8-447f-bb2b-6f9409f85389",
+   "esco_transversal": false,
+   "esco_match": "exact",
+   "onet_example": null,
+   "onet_occupations": 0,
+   "onet_hot": false,
+   "demand_score": 0,
+   "demand_pct": 0
+  },
+  {
+   "name": "Machine Learning",
+   "category": "data_analytics",
+   "type": "hard",
+   "esco_label": "machine learning",
+   "esco_uri": "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43",
+   "esco_transversal": false,
+   "esco_match": "exact",
+   "onet_example": "Scikit-learn",
+   "onet_occupations": 2,
+   "onet_hot": false,
+   "demand_score": 2,
+   "demand_pct": 43
+  },
+  {
+   "name": "Deep Learning",
+   "category": "data_analytics",
+   "type": "hard",
+   "esco_label": "deep learning",
+   "esco_uri": "http://data.europa.eu/esco/skill/ecc4552a-92c5-4222-b18d-faf5ac841080",
+   "esco_transversal": false,
+   "esco_match": "exact",
+   "onet_example": "TensorFlow",
+   "onet_occupations": 5,
+   "onet_hot": true,
+   "demand_score": 5,
+   "demand_pct": 49
+  },
+  {
+   "name": "ETL",
+   "category": "data_analytics",
+   "type": "hard",
+   "esco_label": "data warehouse",
+   "esco_uri": "http://data.europa.eu/esco/skill/3ec2e4d6-7000-4905-bf1a-c5b1679416de",
+   "esco_transversal": false,
+   "esco_match": "broader",
+   "onet_example": null,
+   "onet_occupations": 0,
+   "onet_hot": false,
+   "demand_score": 0,
+   "demand_pct": 0
+  },
+  {
+   "name": "Apache Spark",
+   "category": "data_analytics",
+   "type": "hard",
+   "esco_label": "SPARK",
+   "esco_uri": "http://data.europa.eu/esco/skill/af7ae54f-4649-4c16-87c7-59ba41d4d57f",
+   "esco_transversal": false,
+   "esco_match": "exact",
+   "onet_example": "Apache Spark",
+   "onet_occupations": 23,
+   "onet_hot": true,
+   "demand_score": 23,
+   "demand_pct": 66
+  },
+  {
+   "name": "NLP",
+   "category": "data_analytics",
+   "type": "hard",
+   "esco_label": "natural language processing",
+   "esco_uri": "http://data.europa.eu/esco/skill/fff0e2cd-d0bd-4b02-9daf-158b79d9688a",
+   "esco_transversal": false,
+   "esco_match": "exact",
+   "onet_example": null,
+   "onet_occupations": 0,
+   "onet_hot": false,
+   "demand_score": 0,
+   "demand_pct": 0
+  },
+  {
+   "name": "Linux",
+   "category": "cloud",
+   "type": "hard",
+   "esco_label": null,
+   "esco_uri": null,
+   "esco_transversal": false,
+   "esco_match": "none",
+   "onet_example": "Linux",
+   "onet_occupations": 122,
+   "onet_hot": true,
+   "demand_score": 122,
+   "demand_pct": 93
+  },
+  {
+   "name": "Networking",
+   "category": "cloud",
+   "type": "hard",
+   "esco_label": "ICT network routing",
+   "esco_uri": "http://data.europa.eu/esco/skill/0da6cab1-0ee9-4391-a299-f71fbf21db56",
+   "esco_transversal": false,
+   "esco_match": "broader",
+   "onet_example": null,
+   "onet_occupations": 0,
+   "onet_hot": false,
+   "demand_score": 0,
+   "demand_pct": 0
+  },
+  {
+   "name": "Docker",
+   "category": "cloud",
+   "type": "hard",
+   "esco_label": null,
+   "esco_uri": null,
+   "esco_transversal": false,
+   "esco_match": "none",
+   "onet_example": "Docker",
+   "onet_occupations": 28,
+   "onet_hot": true,
+   "demand_score": 28,
+   "demand_pct": 73
+  },
+  {
+   "name": "Kubernetes",
+   "category": "cloud",
+   "type": "hard",
+   "esco_label": null,
+   "esco_uri": null,
+   "esco_transversal": false,
+   "esco_match": "none",
+   "onet_example": "Kubernetes",
+   "onet_occupations": 15,
+   "onet_hot": true,
+   "demand_score": 15,
+   "demand_pct": 59
+  },
+  {
+   "name": "AWS",
+   "category": "cloud",
+   "type": "hard",
+   "esco_label": "cloud technologies",
+   "esco_uri": "http://data.europa.eu/esco/skill/bd14968e-e409-45af-b362-3495ed7b10e0",
+   "esco_transversal": false,
+   "esco_match": "broader",
+   "onet_example": "Amazon Web Services AWS software",
+   "onet_occupations": 52,
+   "onet_hot": true,
+   "demand_score": 52,
+   "demand_pct": 82
+  },
+  {
+   "name": "Google Cloud",
+   "category": "cloud",
+   "type": "hard",
+   "esco_label": "cloud technologies",
+   "esco_uri": "http://data.europa.eu/esco/skill/bd14968e-e409-45af-b362-3495ed7b10e0",
+   "esco_transversal": false,
+   "esco_match": "broader",
+   "onet_example": "Google Cloud software",
+   "onet_occupations": 8,
+   "onet_hot": false,
+   "demand_score": 8,
+   "demand_pct": 52
+  },
+  {
+   "name": "CI/CD",
+   "category": "cloud",
+   "type": "hard",
+   "esco_label": "DevOps",
+   "esco_uri": "http://data.europa.eu/esco/skill/f0de4973-0a70-4644-8fd4-3a97080476f4",
+   "esco_transversal": false,
+   "esco_match": "broader",
+   "onet_example": "Jenkins CI",
+   "onet_occupations": 14,
+   "onet_hot": true,
+   "demand_score": 14,
+   "demand_pct": 57
+  },
+  {
+   "name": "Terraform",
+   "category": "cloud",
+   "type": "hard",
+   "esco_label": null,
+   "esco_uri": null,
+   "esco_transversal": false,
+   "esco_match": "none",
+   "onet_example": "IBM Terraform",
+   "onet_occupations": 10,
+   "onet_hot": true,
+   "demand_score": 10,
+   "demand_pct": 55
+  },
+  {
+   "name": "Network Security",
+   "category": "security",
+   "type": "hard",
+   "esco_label": "ICT network security risks",
+   "esco_uri": "http://data.europa.eu/esco/skill/2ddb1226-1117-4eb4-ae65-3a2f5a5a3c80",
+   "esco_transversal": false,
+   "esco_match": "broader",
+   "onet_example": null,
+   "onet_occupations": 0,
+   "onet_hot": false,
+   "demand_score": 0,
+   "demand_pct": 0
+  },
+  {
+   "name": "Web Security",
+   "category": "security",
+   "type": "hard",
+   "esco_label": "web application security threats",
+   "esco_uri": "http://data.europa.eu/esco/skill/902fb91c-3113-4004-9b4f-79aa86b638b7",
+   "esco_transversal": false,
+   "esco_match": "broader",
+   "onet_example": null,
+   "onet_occupations": 0,
+   "onet_hot": false,
+   "demand_score": 0,
+   "demand_pct": 0
+  },
+  {
+   "name": "Penetration Testing",
+   "category": "security",
+   "type": "hard",
+   "esco_label": "ethical hacking principles",
+   "esco_uri": "http://data.europa.eu/esco/skill/0ffdb6ac-03b5-4f1c-bfcc-3d9cb874fdf9",
+   "esco_transversal": false,
+   "esco_match": "exact",
+   "onet_example": "Metasploit",
+   "onet_occupations": 4,
+   "onet_hot": false,
+   "demand_score": 4,
+   "demand_pct": 47
+  },
+  {
+   "name": "SIEM",
+   "category": "security",
+   "type": "hard",
+   "esco_label": null,
+   "esco_uri": null,
+   "esco_transversal": false,
+   "esco_match": "none",
+   "onet_example": "Splunk Enterprise",
+   "onet_occupations": 40,
+   "onet_hot": true,
+   "demand_score": 40,
+   "demand_pct": 76
+  },
+  {
+   "name": "Incident Response",
+   "category": "security",
+   "type": "hard",
+   "esco_label": "respond to incidents in cloud",
+   "esco_uri": "http://data.europa.eu/esco/skill/440d5784-52a5-4729-8b04-29f978bd896d",
+   "esco_transversal": false,
+   "esco_match": "broader",
+   "onet_example": null,
+   "onet_occupations": 0,
+   "onet_hot": false,
+   "demand_score": 0,
+   "demand_pct": 0
+  },
+  {
+   "name": "Cryptography",
+   "category": "security",
+   "type": "hard",
+   "esco_label": "ICT encryption",
+   "esco_uri": "http://data.europa.eu/esco/skill/d32db06e-bd06-4415-a7ab-1b0ee68caa9a",
+   "esco_transversal": false,
+   "esco_match": "exact",
+   "onet_example": null,
+   "onet_occupations": 0,
+   "onet_hot": false,
+   "demand_score": 0,
+   "demand_pct": 0
+  },
+  {
+   "name": "Digital Forensics",
+   "category": "security",
+   "type": "hard",
+   "esco_label": "computer forensics",
+   "esco_uri": "http://data.europa.eu/esco/skill/118a9b27-1c5a-4214-b685-1a4d9e6365ea",
+   "esco_transversal": false,
+   "esco_match": "exact",
+   "onet_example": null,
+   "onet_occupations": 0,
+   "onet_hot": false,
+   "demand_score": 0,
+   "demand_pct": 0
+  },
+  {
+   "name": "Komunikasi",
+   "category": "soft",
+   "type": "soft",
+   "esco_label": "communication",
+   "esco_uri": "http://data.europa.eu/esco/skill/15d76317-c71a-4fa2-aadc-2ecc34e627b7",
+   "esco_transversal": false,
+   "esco_match": "exact",
+   "onet_example": null,
+   "onet_occupations": 0,
+   "onet_hot": false,
+   "demand_score": 0,
+   "demand_pct": 0
+  },
+  {
+   "name": "Kerja Tim",
+   "category": "soft",
+   "type": "soft",
+   "esco_label": "work in teams",
+   "esco_uri": "http://data.europa.eu/esco/skill/60c78287-22eb-4103-9c8c-28deaa460da0",
+   "esco_transversal": true,
+   "esco_match": "exact",
+   "onet_example": null,
+   "onet_occupations": 0,
+   "onet_hot": false,
+   "demand_score": 0,
+   "demand_pct": 0
+  },
+  {
+   "name": "Problem Solving",
+   "category": "soft",
+   "type": "soft",
+   "esco_label": "solve problems",
+   "esco_uri": "http://data.europa.eu/esco/skill/adc6dc11-3376-467b-96c5-9b0a21edc869",
+   "esco_transversal": true,
+   "esco_match": "exact",
+   "onet_example": null,
+   "onet_occupations": 0,
+   "onet_hot": false,
+   "demand_score": 0,
+   "demand_pct": 0
+  },
+  {
+   "name": "Berpikir Kritis",
+   "category": "soft",
+   "type": "soft",
+   "esco_label": "think critically",
+   "esco_uri": "http://data.europa.eu/esco/skill/7dd94ad3-13d6-43fe-8b94-51fcbf67ced9",
+   "esco_transversal": true,
+   "esco_match": "exact",
+   "onet_example": null,
+   "onet_occupations": 0,
+   "onet_hot": false,
+   "demand_score": 0,
+   "demand_pct": 0
+  },
+  {
+   "name": "Manajemen Waktu",
+   "category": "soft",
+   "type": "soft",
+   "esco_label": "manage time",
+   "esco_uri": "http://data.europa.eu/esco/skill/d9013e0e-e937-43d5-ab71-0e917ee882b8",
+   "esco_transversal": true,
+   "esco_match": "exact",
+   "onet_example": null,
+   "onet_occupations": 0,
+   "onet_hot": false,
+   "demand_score": 0,
+   "demand_pct": 0
+  },
+  {
+   "name": "Kepemimpinan",
+   "category": "soft",
+   "type": "soft",
+   "esco_label": "lead others",
+   "esco_uri": "http://data.europa.eu/esco/skill/75d8e5d9-bef3-418b-9011-01bff9f27207",
+   "esco_transversal": true,
+   "esco_match": "exact",
+   "onet_example": null,
+   "onet_occupations": 0,
+   "onet_hot": false,
+   "demand_score": 0,
+   "demand_pct": 0
+  }
+ ],
+ "jobs": [
+  {
+   "name": "Junior Web Developer",
+   "esco_match": "close",
+   "esco_label": "web developer",
+   "esco_uri": "http://data.europa.eu/esco/occupation/c40a2919-48a9-40ea-b506-1f34f693496d",
+   "isco_code": "2513",
+   "esco_code": "2513.5",
+   "onet_soc": [
+    "15-1254.00"
+   ],
+   "onet_titles": [
+    "Web Developers"
+   ],
+   "job_zone": 3,
+   "skills": [
+    {
+     "skill": "HTML & CSS",
+     "type": "essential",
+     "source": "ESCO+O*NET",
+     "evidence": [
+      "ESCO optional: CSS",
+      "O*NET in-demand: Hypertext markup language HTML (15-1254.00)"
+     ]
+    },
+    {
+     "skill": "JavaScript",
+     "type": "essential",
+     "source": "ESCO+O*NET",
+     "evidence": [
+      "ESCO optional: JavaScript",
+      "O*NET in-demand: JavaScript (15-1254.00)"
+     ]
+    },
+    {
+     "skill": "PHP",
+     "type": "essential",
+     "source": "ESCO+O*NET",
+     "evidence": [
+      "ESCO optional: PHP",
+      "O*NET in-demand: PHP (15-1254.00)"
+     ]
+    },
+    {
+     "skill": "Git",
+     "type": "essential",
+     "source": "ESCO+O*NET",
+     "evidence": [
+      "ESCO essential: tools for software configuration management",
+      "O*NET in-demand: Git (15-1254.00)"
+     ]
+    },
+    {
+     "skill": "SQL",
+     "type": "optional",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET in-demand: Structured query language SQL (15-1254.00)"
+     ]
+    },
+    {
+     "skill": "Kerja Tim",
+     "type": "optional",
+     "source": "ESCO",
+     "evidence": [
+      "ESCO soft skill (transversal): work in teams"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Frontend Developer",
+   "esco_match": "exact",
+   "esco_label": "user interface developer",
+   "esco_uri": "http://data.europa.eu/esco/occupation/866c7813-2c03-47d7-9bdc-192cfbace57c",
+   "isco_code": "2512",
+   "esco_code": "2512.5",
+   "onet_soc": [
+    "15-1254.00"
+   ],
+   "onet_titles": [
+    "Web Developers"
+   ],
+   "job_zone": 3,
+   "skills": [
+    {
+     "skill": "HTML & CSS",
+     "type": "essential",
+     "source": "ESCO+O*NET",
+     "evidence": [
+      "ESCO optional: CSS",
+      "O*NET in-demand: Hypertext markup language HTML (15-1254.00)"
+     ]
+    },
+    {
+     "skill": "JavaScript",
+     "type": "essential",
+     "source": "ESCO+O*NET",
+     "evidence": [
+      "ESCO optional: JavaScript",
+      "O*NET in-demand: JavaScript (15-1254.00)"
+     ]
+    },
+    {
+     "skill": "React",
+     "type": "essential",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET in-demand: React (15-1254.00)"
+     ]
+    },
+    {
+     "skill": "Git",
+     "type": "essential",
+     "source": "ESCO+O*NET",
+     "evidence": [
+      "ESCO optional: tools for software configuration management",
+      "O*NET in-demand: Git (15-1254.00)"
+     ]
+    },
+    {
+     "skill": "TypeScript",
+     "type": "optional",
+     "source": "ESCO+O*NET",
+     "evidence": [
+      "ESCO optional: TypeScript",
+      "O*NET in-demand: TypeScript (15-1254.00)"
+     ]
+    },
+    {
+     "skill": "REST API",
+     "type": "optional",
+     "source": "ESCO",
+     "evidence": [
+      "ESCO essential: use an application-specific interface"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Backend Developer",
+   "esco_match": "exact",
+   "esco_label": "software developer",
+   "esco_uri": "http://data.europa.eu/esco/occupation/f2b15a0e-e65a-438a-affb-29b9d50b77d1",
+   "isco_code": "2512",
+   "esco_code": "2512.4",
+   "onet_soc": [
+    "15-1252.00"
+   ],
+   "onet_titles": [
+    "Software Developers"
+   ],
+   "job_zone": 4,
+   "skills": [
+    {
+     "skill": "PHP",
+     "type": "essential",
+     "source": "ESCO+O*NET",
+     "evidence": [
+      "ESCO optional: PHP",
+      "O*NET hot: PHP (15-1252.00)"
+     ]
+    },
+    {
+     "skill": "Laravel",
+     "type": "essential",
+     "source": "ESCO",
+     "evidence": [
+      "ESCO optional: PHP"
+     ]
+    },
+    {
+     "skill": "SQL",
+     "type": "essential",
+     "source": "ESCO+O*NET",
+     "evidence": [
+      "ESCO optional: SQL",
+      "O*NET in-demand: Structured query language SQL (15-1252.00)"
+     ]
+    },
+    {
+     "skill": "REST API",
+     "type": "essential",
+     "source": "ESCO",
+     "evidence": [
+      "ESCO essential: web services",
+      "ESCO essential: use an application-specific interface"
+     ]
+    },
+    {
+     "skill": "Git",
+     "type": "essential",
+     "source": "ESCO+O*NET",
+     "evidence": [
+      "ESCO essential: tools for software configuration management",
+      "O*NET in-demand: Git (15-1252.00)"
+     ]
+    },
+    {
+     "skill": "Docker",
+     "type": "optional",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET in-demand: Docker (15-1252.00)"
+     ]
+    },
+    {
+     "skill": "Linux",
+     "type": "optional",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET in-demand: Linux (15-1252.00)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Fullstack Developer",
+   "esco_match": "close",
+   "esco_label": "web developer",
+   "esco_uri": "http://data.europa.eu/esco/occupation/c40a2919-48a9-40ea-b506-1f34f693496d",
+   "isco_code": "2513",
+   "esco_code": "2513.5",
+   "onet_soc": [
+    "15-1252.00"
+   ],
+   "onet_titles": [
+    "Software Developers"
+   ],
+   "job_zone": 4,
+   "skills": [
+    {
+     "skill": "JavaScript",
+     "type": "essential",
+     "source": "ESCO+O*NET",
+     "evidence": [
+      "ESCO optional: JavaScript",
+      "O*NET in-demand: JavaScript (15-1252.00)"
+     ]
+    },
+    {
+     "skill": "React",
+     "type": "essential",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET in-demand: React (15-1252.00)"
+     ]
+    },
+    {
+     "skill": "Node.js",
+     "type": "essential",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET in-demand: Node.js (15-1252.00)"
+     ]
+    },
+    {
+     "skill": "SQL",
+     "type": "essential",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET in-demand: Structured query language SQL (15-1252.00)"
+     ]
+    },
+    {
+     "skill": "REST API",
+     "type": "essential",
+     "source": "ESCO",
+     "evidence": [
+      "ESCO essential: web services",
+      "ESCO essential: use an application-specific interface"
+     ]
+    },
+    {
+     "skill": "Git",
+     "type": "essential",
+     "source": "ESCO+O*NET",
+     "evidence": [
+      "ESCO essential: tools for software configuration management",
+      "O*NET in-demand: Git (15-1252.00)"
+     ]
+    },
+    {
+     "skill": "TypeScript",
+     "type": "optional",
+     "source": "ESCO+O*NET",
+     "evidence": [
+      "ESCO optional: TypeScript",
+      "O*NET in-demand: TypeScript (15-1252.00)"
+     ]
+    },
+    {
+     "skill": "Docker",
+     "type": "optional",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET in-demand: Docker (15-1252.00)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Mobile Developer",
+   "esco_match": "exact",
+   "esco_label": "mobile application developer",
+   "esco_uri": "http://data.europa.eu/esco/occupation/2ed56c3f-61d6-4f7e-9ef8-8849eb102e4c",
+   "isco_code": "2514",
+   "esco_code": "2514.2.2",
+   "onet_soc": [
+    "15-1252.00"
+   ],
+   "onet_titles": [
+    "Software Developers"
+   ],
+   "job_zone": 4,
+   "skills": [
+    {
+     "skill": "Kotlin",
+     "type": "essential",
+     "source": "ESCO+O*NET",
+     "evidence": [
+      "ESCO optional: mobile device software frameworks",
+      "O*NET listed: Kotlin (15-1252.00)"
+     ]
+    },
+    {
+     "skill": "Java",
+     "type": "essential",
+     "source": "ESCO+O*NET",
+     "evidence": [
+      "ESCO optional: Java (computer programming)",
+      "O*NET in-demand: Oracle Java (15-1252.00)"
+     ]
+    },
+    {
+     "skill": "REST API",
+     "type": "essential",
+     "source": "ESCO",
+     "evidence": [
+      "ESCO essential: use an application-specific interface"
+     ]
+    },
+    {
+     "skill": "Git",
+     "type": "essential",
+     "source": "ESCO+O*NET",
+     "evidence": [
+      "ESCO essential: tools for software configuration management",
+      "O*NET in-demand: Git (15-1252.00)"
+     ]
+    },
+    {
+     "skill": "Flutter",
+     "type": "optional",
+     "source": "ESCO",
+     "evidence": [
+      "ESCO optional: mobile device software frameworks"
+     ]
+    },
+    {
+     "skill": "Kerja Tim",
+     "type": "optional",
+     "source": "ESCO",
+     "evidence": [
+      "ESCO soft skill (transversal): work in teams"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "QA Engineer",
+   "esco_match": "exact",
+   "esco_label": "software tester",
+   "esco_uri": "http://data.europa.eu/esco/occupation/106f79e4-6264-45f1-9e7a-297435cd684b",
+   "isco_code": "2519",
+   "esco_code": "2519.7",
+   "onet_soc": [
+    "15-1253.00"
+   ],
+   "onet_titles": [
+    "Software Quality Assurance Analysts and Testers"
+   ],
+   "job_zone": 4,
+   "skills": [
+    {
+     "skill": "Software Testing",
+     "type": "essential",
+     "source": "ESCO+O*NET",
+     "evidence": [
+      "ESCO essential: execute software tests",
+      "ESCO essential: levels of software testing",
+      "ESCO optional: tools for ICT test automation",
+      "O*NET in-demand: Selenium (15-1253.00)"
+     ]
+    },
+    {
+     "skill": "JavaScript",
+     "type": "essential",
+     "source": "ESCO+O*NET",
+     "evidence": [
+      "ESCO optional: JavaScript",
+      "O*NET in-demand: JavaScript (15-1253.00)"
+     ]
+    },
+    {
+     "skill": "Git",
+     "type": "essential",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET in-demand: Git (15-1253.00)"
+     ]
+    },
+    {
+     "skill": "Berpikir Kritis",
+     "type": "essential",
+     "source": "ESCO",
+     "evidence": [
+      "ESCO essential: address problems critically"
+     ]
+    },
+    {
+     "skill": "REST API",
+     "type": "optional",
+     "source": "kurasi",
+     "evidence": [
+      "Kurasi tim (tidak ditemukan di ESCO/O*NET untuk okupasi ini)"
+     ]
+    },
+    {
+     "skill": "CI/CD",
+     "type": "optional",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET in-demand: Jenkins CI (15-1253.00)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Senior Software Engineer",
+   "esco_match": "close",
+   "esco_label": "software architect",
+   "esco_uri": "http://data.europa.eu/esco/occupation/d0aa0792-4345-474b-9365-686cf4869d2e",
+   "isco_code": "2512",
+   "esco_code": "2512.3",
+   "onet_soc": [
+    "15-1252.00"
+   ],
+   "onet_titles": [
+    "Software Developers"
+   ],
+   "job_zone": 4,
+   "skills": [
+    {
+     "skill": "Go",
+     "type": "essential",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET in-demand: Go (15-1252.00)"
+     ]
+    },
+    {
+     "skill": "REST API",
+     "type": "essential",
+     "source": "ESCO",
+     "evidence": [
+      "ESCO essential: use an application-specific interface"
+     ]
+    },
+    {
+     "skill": "SQL",
+     "type": "essential",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET in-demand: Structured query language SQL (15-1252.00)"
+     ]
+    },
+    {
+     "skill": "Docker",
+     "type": "essential",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET in-demand: Docker (15-1252.00)"
+     ]
+    },
+    {
+     "skill": "CI/CD",
+     "type": "essential",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET in-demand: Jenkins CI (15-1252.00)"
+     ]
+    },
+    {
+     "skill": "Problem Solving",
+     "type": "essential",
+     "source": "ESCO",
+     "evidence": [
+      "ESCO soft skill (transversal): solve problems"
+     ]
+    },
+    {
+     "skill": "Kubernetes",
+     "type": "optional",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET in-demand: Kubernetes (15-1252.00)"
+     ]
+    },
+    {
+     "skill": "Kepemimpinan",
+     "type": "optional",
+     "source": "ESCO",
+     "evidence": [
+      "ESCO optional: manage staff"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Engineering Manager",
+   "esco_match": "close",
+   "esco_label": "ICT operations manager",
+   "esco_uri": "http://data.europa.eu/esco/occupation/f0ca39a8-1e30-487c-95f9-ef2d5e734adc",
+   "isco_code": "1330",
+   "esco_code": "1330.5",
+   "onet_soc": [
+    "11-3021.00",
+    "15-1299.09"
+   ],
+   "onet_titles": [
+    "Computer and Information Systems Managers",
+    "Information Technology Project Managers"
+   ],
+   "job_zone": 4,
+   "skills": [
+    {
+     "skill": "Kepemimpinan",
+     "type": "essential",
+     "source": "ESCO",
+     "evidence": [
+      "ESCO essential: manage staff"
+     ]
+    },
+    {
+     "skill": "Komunikasi",
+     "type": "essential",
+     "source": "ESCO",
+     "evidence": [
+      "ESCO essential: use different communication channels"
+     ]
+    },
+    {
+     "skill": "Problem Solving",
+     "type": "essential",
+     "source": "ESCO",
+     "evidence": [
+      "ESCO soft skill (transversal): solve problems"
+     ]
+    },
+    {
+     "skill": "Manajemen Waktu",
+     "type": "essential",
+     "source": "ESCO",
+     "evidence": [
+      "ESCO essential: perform project management"
+     ]
+    },
+    {
+     "skill": "CI/CD",
+     "type": "essential",
+     "source": "kurasi",
+     "evidence": [
+      "Kurasi tim (tidak ditemukan di ESCO/O*NET untuk okupasi ini)"
+     ]
+    },
+    {
+     "skill": "Kubernetes",
+     "type": "optional",
+     "source": "kurasi",
+     "evidence": [
+      "Kurasi tim (tidak ditemukan di ESCO/O*NET untuk okupasi ini)"
+     ]
+    },
+    {
+     "skill": "Go",
+     "type": "optional",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET hot: Go (15-1299.09)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Junior Data Analyst",
+   "esco_match": "close",
+   "esco_label": "data analyst",
+   "esco_uri": "http://data.europa.eu/esco/occupation/d3edb8f8-3a06-47a0-8fb9-9b212c006aa2",
+   "isco_code": "2511",
+   "esco_code": "2511.3",
+   "onet_soc": [
+    "15-2051.01"
+   ],
+   "onet_titles": [
+    "Business Intelligence Analysts"
+   ],
+   "job_zone": 4,
+   "skills": [
+    {
+     "skill": "Excel",
+     "type": "essential",
+     "source": "ESCO+O*NET",
+     "evidence": [
+      "ESCO optional: use spreadsheets software",
+      "O*NET in-demand: Microsoft Excel (15-2051.01)"
+     ]
+    },
+    {
+     "skill": "SQL",
+     "type": "essential",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET in-demand: Structured query language SQL (15-2051.01)"
+     ]
+    },
+    {
+     "skill": "Statistika",
+     "type": "essential",
+     "source": "ESCO",
+     "evidence": [
+      "ESCO essential: statistics"
+     ]
+    },
+    {
+     "skill": "Power BI",
+     "type": "optional",
+     "source": "ESCO+O*NET",
+     "evidence": [
+      "ESCO essential: data visualisation software",
+      "O*NET in-demand: Microsoft Power BI (15-2051.01)"
+     ]
+    },
+    {
+     "skill": "Komunikasi",
+     "type": "optional",
+     "source": "ESCO",
+     "evidence": [
+      "ESCO soft skill (transversal): communication"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Data Analyst",
+   "esco_match": "exact",
+   "esco_label": "data analyst",
+   "esco_uri": "http://data.europa.eu/esco/occupation/d3edb8f8-3a06-47a0-8fb9-9b212c006aa2",
+   "isco_code": "2511",
+   "esco_code": "2511.3",
+   "onet_soc": [
+    "15-2051.00"
+   ],
+   "onet_titles": [
+    "Data Scientists"
+   ],
+   "job_zone": 4,
+   "skills": [
+    {
+     "skill": "SQL",
+     "type": "essential",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET in-demand: Structured query language SQL (15-2051.00)"
+     ]
+    },
+    {
+     "skill": "Python",
+     "type": "essential",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET in-demand: Python (15-2051.00)"
+     ]
+    },
+    {
+     "skill": "Pandas",
+     "type": "essential",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET in-demand: pandas (15-2051.00)"
+     ]
+    },
+    {
+     "skill": "Statistika",
+     "type": "essential",
+     "source": "ESCO",
+     "evidence": [
+      "ESCO essential: statistics"
+     ]
+    },
+    {
+     "skill": "Data Visualization",
+     "type": "essential",
+     "source": "ESCO",
+     "evidence": [
+      "ESCO optional: deliver visual presentation of data",
+      "ESCO essential: visual presentation techniques",
+      "ESCO essential: data visualisation software"
+     ]
+    },
+    {
+     "skill": "Power BI",
+     "type": "optional",
+     "source": "ESCO+O*NET",
+     "evidence": [
+      "ESCO essential: data visualisation software",
+      "O*NET in-demand: Microsoft Power BI (15-2051.00)"
+     ]
+    },
+    {
+     "skill": "Tableau",
+     "type": "optional",
+     "source": "ESCO+O*NET",
+     "evidence": [
+      "ESCO essential: data visualisation software",
+      "O*NET in-demand: Tableau (15-2051.00)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Business Intelligence Analyst",
+   "esco_match": "close",
+   "esco_label": "business intelligence manager",
+   "esco_uri": "http://data.europa.eu/esco/occupation/207d7b18-6540-432e-8aa6-785ed434572f",
+   "isco_code": "2421",
+   "esco_code": "2421.3",
+   "onet_soc": [
+    "15-2051.01"
+   ],
+   "onet_titles": [
+    "Business Intelligence Analysts"
+   ],
+   "job_zone": 4,
+   "skills": [
+    {
+     "skill": "SQL",
+     "type": "essential",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET in-demand: Structured query language SQL (15-2051.01)"
+     ]
+    },
+    {
+     "skill": "Power BI",
+     "type": "essential",
+     "source": "ESCO+O*NET",
+     "evidence": [
+      "ESCO optional: data visualisation software",
+      "O*NET in-demand: Microsoft Power BI (15-2051.01)"
+     ]
+    },
+    {
+     "skill": "Tableau",
+     "type": "essential",
+     "source": "ESCO+O*NET",
+     "evidence": [
+      "ESCO optional: data visualisation software",
+      "O*NET in-demand: Tableau (15-2051.01)"
+     ]
+    },
+    {
+     "skill": "Data Visualization",
+     "type": "essential",
+     "source": "ESCO",
+     "evidence": [
+      "ESCO optional: data visualisation software"
+     ]
+    },
+    {
+     "skill": "Komunikasi",
+     "type": "essential",
+     "source": "ESCO",
+     "evidence": [
+      "ESCO soft skill (transversal): communication"
+     ]
+    },
+    {
+     "skill": "ETL",
+     "type": "optional",
+     "source": "kurasi",
+     "evidence": [
+      "Kurasi tim (tidak ditemukan di ESCO/O*NET untuk okupasi ini)"
+     ]
+    },
+    {
+     "skill": "Excel",
+     "type": "optional",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET in-demand: Microsoft Excel (15-2051.01)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Data Engineer",
+   "esco_match": "exact",
+   "esco_label": "data engineer",
+   "esco_uri": "http://data.europa.eu/esco/occupation/2079755f-d809-49e6-8037-4de6180e54c0",
+   "isco_code": "2511",
+   "esco_code": "2511.20",
+   "onet_soc": [
+    "15-1243.01"
+   ],
+   "onet_titles": [
+    "Data Warehousing Specialists"
+   ],
+   "job_zone": 4,
+   "skills": [
+    {
+     "skill": "Python",
+     "type": "essential",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET in-demand: Python (15-1243.01)"
+     ]
+    },
+    {
+     "skill": "SQL",
+     "type": "essential",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET in-demand: Structured query language SQL (15-1243.01)"
+     ]
+    },
+    {
+     "skill": "ETL",
+     "type": "essential",
+     "source": "ESCO",
+     "evidence": [
+      "ESCO essential: data warehouse",
+      "ESCO optional: analyse pipeline database information"
+     ]
+    },
+    {
+     "skill": "Apache Spark",
+     "type": "essential",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET hot: Apache Spark (15-1243.01)"
+     ]
+    },
+    {
+     "skill": "Docker",
+     "type": "essential",
+     "source": "kurasi",
+     "evidence": [
+      "Kurasi tim (tidak ditemukan di ESCO/O*NET untuk okupasi ini)"
+     ]
+    },
+    {
+     "skill": "AWS",
+     "type": "optional",
+     "source": "ESCO+O*NET",
+     "evidence": [
+      "ESCO essential: cloud technologies",
+      "O*NET hot: Amazon Web Services AWS software (15-1243.01)"
+     ]
+    },
+    {
+     "skill": "Google Cloud",
+     "type": "optional",
+     "source": "ESCO",
+     "evidence": [
+      "ESCO essential: cloud technologies"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Data Scientist",
+   "esco_match": "exact",
+   "esco_label": "data scientist",
+   "esco_uri": "http://data.europa.eu/esco/occupation/258e46f9-0075-4a2e-adae-1ff0477e0f30",
+   "isco_code": "2511",
+   "esco_code": "2511.4",
+   "onet_soc": [
+    "15-2051.00"
+   ],
+   "onet_titles": [
+    "Data Scientists"
+   ],
+   "job_zone": 4,
+   "skills": [
+    {
+     "skill": "Python",
+     "type": "essential",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET in-demand: Python (15-2051.00)"
+     ]
+    },
+    {
+     "skill": "Pandas",
+     "type": "essential",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET in-demand: pandas (15-2051.00)"
+     ]
+    },
+    {
+     "skill": "Statistika",
+     "type": "essential",
+     "source": "ESCO",
+     "evidence": [
+      "ESCO essential: statistics"
+     ]
+    },
+    {
+     "skill": "Machine Learning",
+     "type": "essential",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET in-demand: Scikit-learn (15-2051.00)"
+     ]
+    },
+    {
+     "skill": "SQL",
+     "type": "essential",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET in-demand: Structured query language SQL (15-2051.00)"
+     ]
+    },
+    {
+     "skill": "Deep Learning",
+     "type": "optional",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET in-demand: TensorFlow (15-2051.00)"
+     ]
+    },
+    {
+     "skill": "NLP",
+     "type": "optional",
+     "source": "kurasi",
+     "evidence": [
+      "Kurasi tim (tidak ditemukan di ESCO/O*NET untuk okupasi ini)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Machine Learning Engineer",
+   "esco_match": "close",
+   "esco_label": "artificial intelligence engineer",
+   "esco_uri": "http://data.europa.eu/esco/occupation/35553663-deab-4d9a-bf22-15c1625d28e8",
+   "isco_code": "2511",
+   "esco_code": "2511.11",
+   "onet_soc": [
+    "15-2051.00"
+   ],
+   "onet_titles": [
+    "Data Scientists"
+   ],
+   "job_zone": 4,
+   "skills": [
+    {
+     "skill": "Python",
+     "type": "essential",
+     "source": "ESCO+O*NET",
+     "evidence": [
+      "ESCO essential: Python (computer programming)",
+      "O*NET in-demand: Python (15-2051.00)"
+     ]
+    },
+    {
+     "skill": "Machine Learning",
+     "type": "essential",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET in-demand: Scikit-learn (15-2051.00)"
+     ]
+    },
+    {
+     "skill": "Deep Learning",
+     "type": "essential",
+     "source": "ESCO+O*NET",
+     "evidence": [
+      "ESCO optional: deep learning",
+      "O*NET in-demand: TensorFlow (15-2051.00)"
+     ]
+    },
+    {
+     "skill": "Docker",
+     "type": "essential",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET hot: Docker (15-2051.00)"
+     ]
+    },
+    {
+     "skill": "Google Cloud",
+     "type": "essential",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET listed: Google Cloud software (15-2051.00)"
+     ]
+    },
+    {
+     "skill": "Kubernetes",
+     "type": "optional",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET hot: Kubernetes (15-2051.00)"
+     ]
+    },
+    {
+     "skill": "NLP",
+     "type": "optional",
+     "source": "kurasi",
+     "evidence": [
+      "Kurasi tim (tidak ditemukan di ESCO/O*NET untuk okupasi ini)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "IT Support",
+   "esco_match": "exact",
+   "esco_label": "ICT help desk agent",
+   "esco_uri": "http://data.europa.eu/esco/occupation/aaeec9a7-dc57-4485-890c-86b3eef735f9",
+   "isco_code": "3512",
+   "esco_code": "3512.1",
+   "onet_soc": [
+    "15-1232.00"
+   ],
+   "onet_titles": [
+    "Computer User Support Specialists"
+   ],
+   "job_zone": 3,
+   "skills": [
+    {
+     "skill": "Linux",
+     "type": "essential",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET in-demand: Linux (15-1232.00)"
+     ]
+    },
+    {
+     "skill": "Networking",
+     "type": "essential",
+     "source": "ESCO",
+     "evidence": [
+      "ESCO optional: implement a virtual private network"
+     ]
+    },
+    {
+     "skill": "Komunikasi",
+     "type": "essential",
+     "source": "ESCO",
+     "evidence": [
+      "ESCO essential: communicate with customers"
+     ]
+    },
+    {
+     "skill": "Problem Solving",
+     "type": "essential",
+     "source": "ESCO",
+     "evidence": [
+      "ESCO essential: create solutions to problems",
+      "ESCO essential: solve ICT system problems"
+     ]
+    },
+    {
+     "skill": "Kerja Tim",
+     "type": "optional",
+     "source": "ESCO",
+     "evidence": [
+      "ESCO soft skill (transversal): work in teams"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "System Administrator",
+   "esco_match": "exact",
+   "esco_label": "ICT system administrator",
+   "esco_uri": "http://data.europa.eu/esco/occupation/9e2e6e1e-363b-4e1b-a673-7bc0f7343300",
+   "isco_code": "2522",
+   "esco_code": "2522.1",
+   "onet_soc": [
+    "15-1244.00"
+   ],
+   "onet_titles": [
+    "Network and Computer Systems Administrators"
+   ],
+   "job_zone": 3,
+   "skills": [
+    {
+     "skill": "Linux",
+     "type": "essential",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET in-demand: Linux (15-1244.00)"
+     ]
+    },
+    {
+     "skill": "Networking",
+     "type": "essential",
+     "source": "ESCO",
+     "evidence": [
+      "ESCO essential: network standards",
+      "ESCO optional: network engineering",
+      "ESCO essential: implement a virtual private network"
+     ]
+    },
+    {
+     "skill": "Docker",
+     "type": "essential",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET hot: Docker (15-1244.00)"
+     ]
+    },
+    {
+     "skill": "Problem Solving",
+     "type": "essential",
+     "source": "ESCO",
+     "evidence": [
+      "ESCO essential: solve ICT system problems"
+     ]
+    },
+    {
+     "skill": "AWS",
+     "type": "optional",
+     "source": "ESCO+O*NET",
+     "evidence": [
+      "ESCO optional: cloud technologies",
+      "O*NET in-demand: Amazon Web Services AWS software (15-1244.00)"
+     ]
+    },
+    {
+     "skill": "Network Security",
+     "type": "optional",
+     "source": "ESCO",
+     "evidence": [
+      "ESCO essential: security engineering",
+      "ESCO essential: implement ICT security policies",
+      "ESCO essential: manage system security"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "DevOps Engineer",
+   "esco_match": "exact",
+   "esco_label": "cloud DevOps engineer",
+   "esco_uri": "http://data.europa.eu/esco/occupation/cc867bee-ab5c-427f-9244-f7a204d9574b",
+   "isco_code": "2512",
+   "esco_code": "2512.7",
+   "onet_soc": [
+    "15-1244.00",
+    "15-1299.08"
+   ],
+   "onet_titles": [
+    "Network and Computer Systems Administrators",
+    "Computer Systems Engineers/Architects"
+   ],
+   "job_zone": 3,
+   "skills": [
+    {
+     "skill": "Linux",
+     "type": "essential",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET in-demand: Linux (15-1244.00, 15-1299.08)"
+     ]
+    },
+    {
+     "skill": "Docker",
+     "type": "essential",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET in-demand: Docker (15-1244.00, 15-1299.08)"
+     ]
+    },
+    {
+     "skill": "Kubernetes",
+     "type": "essential",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET in-demand: Kubernetes (15-1299.08)"
+     ]
+    },
+    {
+     "skill": "CI/CD",
+     "type": "essential",
+     "source": "ESCO+O*NET",
+     "evidence": [
+      "ESCO essential: DevOps",
+      "O*NET in-demand: Jenkins CI (15-1299.08)"
+     ]
+    },
+    {
+     "skill": "AWS",
+     "type": "essential",
+     "source": "ESCO+O*NET",
+     "evidence": [
+      "ESCO essential: cloud technologies",
+      "O*NET in-demand: Amazon Web Services AWS software (15-1244.00, 15-1299.08)"
+     ]
+    },
+    {
+     "skill": "Terraform",
+     "type": "optional",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET in-demand: IBM Terraform (15-1299.08)"
+     ]
+    },
+    {
+     "skill": "Go",
+     "type": "optional",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET in-demand: Go (15-1244.00, 15-1299.08)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Cloud Engineer",
+   "esco_match": "exact",
+   "esco_label": "cloud engineer",
+   "esco_uri": "http://data.europa.eu/esco/occupation/349ee6f6-c295-4c38-9b98-48765b55280e",
+   "isco_code": "2512",
+   "esco_code": "2512.1",
+   "onet_soc": [
+    "15-1241.00",
+    "15-1299.08"
+   ],
+   "onet_titles": [
+    "Computer Network Architects",
+    "Computer Systems Engineers/Architects"
+   ],
+   "job_zone": 4,
+   "skills": [
+    {
+     "skill": "AWS",
+     "type": "essential",
+     "source": "ESCO+O*NET",
+     "evidence": [
+      "ESCO essential: cloud technologies",
+      "O*NET in-demand: Amazon Web Services AWS software (15-1241.00, 15-1299.08)"
+     ]
+    },
+    {
+     "skill": "Google Cloud",
+     "type": "essential",
+     "source": "ESCO+O*NET",
+     "evidence": [
+      "ESCO essential: cloud technologies",
+      "O*NET listed: Google Cloud software (15-1299.08)"
+     ]
+    },
+    {
+     "skill": "Terraform",
+     "type": "essential",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET in-demand: IBM Terraform (15-1241.00, 15-1299.08)"
+     ]
+    },
+    {
+     "skill": "Kubernetes",
+     "type": "essential",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET in-demand: Kubernetes (15-1299.08)"
+     ]
+    },
+    {
+     "skill": "Networking",
+     "type": "essential",
+     "source": "ESCO",
+     "evidence": [
+      "ESCO essential: design cloud networks"
+     ]
+    },
+    {
+     "skill": "Network Security",
+     "type": "optional",
+     "source": "ESCO",
+     "evidence": [
+      "ESCO optional: security engineering",
+      "ESCO essential: cyber security"
+     ]
+    },
+    {
+     "skill": "Kepemimpinan",
+     "type": "optional",
+     "source": "ESCO",
+     "evidence": [
+      "ESCO soft skill (transversal): lead others"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "SOC Analyst",
+   "esco_match": "close",
+   "esco_label": "cyber incident responder",
+   "esco_uri": "http://data.europa.eu/esco/occupation/0ce5a9f4-e00a-4bbe-b255-3c63407167a4",
+   "isco_code": "2529",
+   "esco_code": "2529.7",
+   "onet_soc": [
+    "15-1212.00"
+   ],
+   "onet_titles": [
+    "Information Security Analysts"
+   ],
+   "job_zone": 4,
+   "skills": [
+    {
+     "skill": "Networking",
+     "type": "essential",
+     "source": "ESCO",
+     "evidence": [
+      "ESCO optional: implement a virtual private network"
+     ]
+    },
+    {
+     "skill": "Network Security",
+     "type": "essential",
+     "source": "ESCO",
+     "evidence": [
+      "ESCO essential: ICT network security risks",
+      "ESCO essential: security engineering",
+      "ESCO essential: cyber security",
+      "ESCO optional: implement ICT security policies"
+     ]
+    },
+    {
+     "skill": "SIEM",
+     "type": "essential",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET in-demand: Splunk Enterprise (15-1212.00)"
+     ]
+    },
+    {
+     "skill": "Linux",
+     "type": "essential",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET in-demand: Linux (15-1212.00)"
+     ]
+    },
+    {
+     "skill": "Incident Response",
+     "type": "optional",
+     "source": "ESCO",
+     "evidence": [
+      "ESCO essential: handle cybersecurity incidents",
+      "ESCO essential: create incident reports"
+     ]
+    },
+    {
+     "skill": "Komunikasi",
+     "type": "optional",
+     "source": "ESCO",
+     "evidence": [
+      "ESCO essential: communicate with stakeholders"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Penetration Tester",
+   "esco_match": "exact",
+   "esco_label": "ethical hacker",
+   "esco_uri": "http://data.europa.eu/esco/occupation/76ef0a87-6afe-4560-b5d0-9a086abe45c5",
+   "isco_code": "2529",
+   "esco_code": "2529.4",
+   "onet_soc": [
+    "15-1299.04"
+   ],
+   "onet_titles": [
+    "Penetration Testers"
+   ],
+   "job_zone": 4,
+   "skills": [
+    {
+     "skill": "Web Security",
+     "type": "essential",
+     "source": "ESCO",
+     "evidence": [
+      "ESCO essential: web application security threats"
+     ]
+    },
+    {
+     "skill": "Penetration Testing",
+     "type": "essential",
+     "source": "ESCO+O*NET",
+     "evidence": [
+      "ESCO essential: ethical hacking principles",
+      "O*NET in-demand: Metasploit (15-1299.04)"
+     ]
+    },
+    {
+     "skill": "Network Security",
+     "type": "essential",
+     "source": "ESCO",
+     "evidence": [
+      "ESCO essential: ICT network security risks",
+      "ESCO essential: security engineering",
+      "ESCO essential: cyber security",
+      "ESCO optional: implement ICT security policies",
+      "ESCO essential: manage system security"
+     ]
+    },
+    {
+     "skill": "Linux",
+     "type": "essential",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET in-demand: Linux (15-1299.04)"
+     ]
+    },
+    {
+     "skill": "Python",
+     "type": "essential",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET in-demand: Python (15-1299.04)"
+     ]
+    },
+    {
+     "skill": "Cryptography",
+     "type": "optional",
+     "source": "ESCO",
+     "evidence": [
+      "ESCO optional: ICT encryption"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Security Engineer",
+   "esco_match": "close",
+   "esco_label": "ICT security administrator",
+   "esco_uri": "http://data.europa.eu/esco/occupation/0464b062-cea6-4164-b10d-956c61956ae7",
+   "isco_code": "2529",
+   "esco_code": "2529.6",
+   "onet_soc": [
+    "15-1299.05"
+   ],
+   "onet_titles": [
+    "Information Security Engineers"
+   ],
+   "job_zone": 4,
+   "skills": [
+    {
+     "skill": "Network Security",
+     "type": "essential",
+     "source": "ESCO",
+     "evidence": [
+      "ESCO essential: ICT network security risks",
+      "ESCO essential: security engineering",
+      "ESCO optional: cyber security",
+      "ESCO optional: implement ICT security policies"
+     ]
+    },
+    {
+     "skill": "Incident Response",
+     "type": "essential",
+     "source": "ESCO",
+     "evidence": [
+      "ESCO optional: respond to incidents in cloud"
+     ]
+    },
+    {
+     "skill": "Cryptography",
+     "type": "essential",
+     "source": "ESCO",
+     "evidence": [
+      "ESCO optional: ICT encryption"
+     ]
+    },
+    {
+     "skill": "AWS",
+     "type": "essential",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET in-demand: Amazon Web Services AWS software (15-1299.05)"
+     ]
+    },
+    {
+     "skill": "SIEM",
+     "type": "essential",
+     "source": "O*NET",
+     "evidence": [
+      "O*NET in-demand: Splunk Enterprise (15-1299.05)"
+     ]
+    },
+    {
+     "skill": "Digital Forensics",
+     "type": "optional",
+     "source": "ESCO",
+     "evidence": [
+      "ESCO optional: computer forensics"
+     ]
+    },
+    {
+     "skill": "Kepemimpinan",
+     "type": "optional",
+     "source": "ESCO",
+     "evidence": [
+      "ESCO soft skill (transversal): lead others"
+     ]
+    }
+   ]
+  }
+ ],
+ "prerequisites": [
+  {
+   "skill": "TypeScript",
+   "prerequisite": "JavaScript",
+   "onet_cooccurrence": 0.88,
+   "source": "O*NET"
+  },
+  {
+   "skill": "React",
+   "prerequisite": "JavaScript",
+   "onet_cooccurrence": 1.0,
+   "source": "O*NET"
+  },
+  {
+   "skill": "React",
+   "prerequisite": "HTML & CSS",
+   "onet_cooccurrence": 0.75,
+   "source": "O*NET"
+  },
+  {
+   "skill": "Node.js",
+   "prerequisite": "JavaScript",
+   "onet_cooccurrence": 1.0,
+   "source": "O*NET"
+  },
+  {
+   "skill": "Laravel",
+   "prerequisite": "PHP",
+   "onet_cooccurrence": null,
+   "source": "kurasi"
+  },
+  {
+   "skill": "Kotlin",
+   "prerequisite": "Java",
+   "onet_cooccurrence": 1.0,
+   "source": "O*NET"
+  },
+  {
+   "skill": "REST API",
+   "prerequisite": "HTML & CSS",
+   "onet_cooccurrence": null,
+   "source": "kurasi"
+  },
+  {
+   "skill": "Flutter",
+   "prerequisite": "Git",
+   "onet_cooccurrence": null,
+   "source": "kurasi"
+  },
+  {
+   "skill": "Pandas",
+   "prerequisite": "Python",
+   "onet_cooccurrence": 1.0,
+   "source": "O*NET"
+  },
+  {
+   "skill": "Machine Learning",
+   "prerequisite": "Python",
+   "onet_cooccurrence": 1.0,
+   "source": "O*NET"
+  },
+  {
+   "skill": "Machine Learning",
+   "prerequisite": "Statistika",
+   "onet_cooccurrence": null,
+   "source": "kurasi"
+  },
+  {
+   "skill": "Deep Learning",
+   "prerequisite": "Machine Learning",
+   "onet_cooccurrence": 0.4,
+   "source": "O*NET"
+  },
+  {
+   "skill": "NLP",
+   "prerequisite": "Machine Learning",
+   "onet_cooccurrence": null,
+   "source": "kurasi"
+  },
+  {
+   "skill": "Apache Spark",
+   "prerequisite": "Python",
+   "onet_cooccurrence": 0.87,
+   "source": "O*NET"
+  },
+  {
+   "skill": "Apache Spark",
+   "prerequisite": "SQL",
+   "onet_cooccurrence": 0.87,
+   "source": "O*NET"
+  },
+  {
+   "skill": "Power BI",
+   "prerequisite": "Excel",
+   "onet_cooccurrence": 1.0,
+   "source": "O*NET"
+  },
+  {
+   "skill": "Tableau",
+   "prerequisite": "Data Visualization",
+   "onet_cooccurrence": null,
+   "source": "kurasi"
+  },
+  {
+   "skill": "Data Visualization",
+   "prerequisite": "Excel",
+   "onet_cooccurrence": null,
+   "source": "kurasi"
+  },
+  {
+   "skill": "ETL",
+   "prerequisite": "SQL",
+   "onet_cooccurrence": null,
+   "source": "kurasi"
+  },
+  {
+   "skill": "Docker",
+   "prerequisite": "Linux",
+   "onet_cooccurrence": 0.96,
+   "source": "O*NET"
+  },
+  {
+   "skill": "Kubernetes",
+   "prerequisite": "Docker",
+   "onet_cooccurrence": 0.87,
+   "source": "O*NET"
+  },
+  {
+   "skill": "AWS",
+   "prerequisite": "Linux",
+   "onet_cooccurrence": 0.87,
+   "source": "O*NET"
+  },
+  {
+   "skill": "AWS",
+   "prerequisite": "Networking",
+   "onet_cooccurrence": null,
+   "source": "kurasi"
+  },
+  {
+   "skill": "Google Cloud",
+   "prerequisite": "Linux",
+   "onet_cooccurrence": 1.0,
+   "source": "O*NET"
+  },
+  {
+   "skill": "CI/CD",
+   "prerequisite": "Git",
+   "onet_cooccurrence": 0.93,
+   "source": "O*NET"
+  },
+  {
+   "skill": "Terraform",
+   "prerequisite": "AWS",
+   "onet_cooccurrence": 1.0,
+   "source": "O*NET"
+  },
+  {
+   "skill": "Network Security",
+   "prerequisite": "Networking",
+   "onet_cooccurrence": null,
+   "source": "kurasi"
+  },
+  {
+   "skill": "SIEM",
+   "prerequisite": "Network Security",
+   "onet_cooccurrence": null,
+   "source": "kurasi"
+  },
+  {
+   "skill": "Incident Response",
+   "prerequisite": "SIEM",
+   "onet_cooccurrence": null,
+   "source": "kurasi"
+  },
+  {
+   "skill": "Penetration Testing",
+   "prerequisite": "Network Security",
+   "onet_cooccurrence": null,
+   "source": "kurasi"
+  },
+  {
+   "skill": "Penetration Testing",
+   "prerequisite": "Web Security",
+   "onet_cooccurrence": null,
+   "source": "kurasi"
+  },
+  {
+   "skill": "Web Security",
+   "prerequisite": "HTML & CSS",
+   "onet_cooccurrence": null,
+   "source": "kurasi"
+  },
+  {
+   "skill": "Digital Forensics",
+   "prerequisite": "Linux",
+   "onet_cooccurrence": null,
+   "source": "kurasi"
+  },
+  {
+   "skill": "Software Testing",
+   "prerequisite": "Git",
+   "onet_cooccurrence": 0.77,
+   "source": "O*NET"
+  }
+ ],
+ "transversal_skills": [
+  {
+   "label": "show initiative",
+   "uri": "http://data.europa.eu/esco/skill/001115fb-569f-4ee6-8381-c6807ef2527f",
+   "group": "taking a proactive approach"
+  },
+  {
+   "label": "adopt ways to foster biodiversity and animal welfare",
+   "uri": "http://data.europa.eu/esco/skill/0171653e-c8e9-4c24-bb86-a4b6fe038f25",
+   "group": "applying environmental skills and competences"
+  },
+  {
+   "label": "advise others",
+   "uri": "http://data.europa.eu/esco/skill/045f71e6-0699-4169-8a54-9c6b96f3174d",
+   "group": "supporting others"
+  },
+  {
+   "label": "accept criticism and guidance",
+   "uri": "http://data.europa.eu/esco/skill/05aa7c09-46e7-433f-a81b-92841f4551e7",
+   "group": "demonstrating willingness to learn"
+  },
+  {
+   "label": "apply knowledge of philosophy, ethics and religion",
+   "uri": "http://data.europa.eu/esco/skill/0b709c64-a57a-4976-86bd-34d2cf34fa4f",
+   "group": "applying general knowledge"
+  },
+  {
+   "label": "adopt ways to reduce pollution",
+   "uri": "http://data.europa.eu/esco/skill/0d75a128-bd88-4c1b-b70d-8e963aeb490c",
+   "group": "applying environmental skills and competences"
+  },
+  {
+   "label": "meet commitments",
+   "uri": "http://data.europa.eu/esco/skill/113b4428-0a31-4199-8496-070af7854b91",
+   "group": "working efficiently"
+  },
+  {
+   "label": "adjust to physical demands",
+   "uri": "http://data.europa.eu/esco/skill/13b4a3d2-abdf-4442-8e52-d7464a58ecbc",
+   "group": "responding to physical circumstances"
+  },
+  {
+   "label": "assume responsibility",
+   "uri": "http://data.europa.eu/esco/skill/199f7919-5114-41b6-b6a5-41e0e4896ec1",
+   "group": "taking a proactive approach"
+  },
+  {
+   "label": "show determination",
+   "uri": "http://data.europa.eu/esco/skill/19a64e91-bfe3-4c48-9225-3bb1229b12f0",
+   "group": "taking a proactive approach"
+  },
+  {
+   "label": "carry out calculations",
+   "uri": "http://data.europa.eu/esco/skill/19ba11f3-9c99-41fd-a7c9-f77e6a026186",
+   "group": "working with numbers and measures"
+  },
+  {
+   "label": "manage frustration",
+   "uri": "http://data.europa.eu/esco/skill/1d1fedcb-4995-44ac-90f5-f31a157ce512",
+   "group": "maintaining a positive attitude"
+  },
+  {
+   "label": "calculate probabilities",
+   "uri": "http://data.europa.eu/esco/skill/1dabb413-18e8-48ed-a963-44978e67ad32",
+   "group": "working with numbers and measures"
+  },
+  {
+   "label": "manage financial and material resources",
+   "uri": "http://data.europa.eu/esco/skill/1ddc021d-d818-4731-904f-842d7491f419",
+   "group": "applying entrepreneurial and financial skills and competences"
+  },
+  {
+   "label": "show commitment",
+   "uri": "http://data.europa.eu/esco/skill/1fce1197-3a5b-45b7-8797-575cd3b57a01",
+   "group": "taking a proactive approach"
+  },
+  {
+   "label": "think quickly",
+   "uri": "http://data.europa.eu/esco/skill/20012caa-b63c-4cb9-b2b8-01a1cfdfc1d1",
+   "group": "processing information, ideas and concepts"
+  },
+  {
+   "label": "evaluate environmental impact of personal behaviour",
+   "uri": "http://data.europa.eu/esco/skill/2aaad52d-599e-4e77-a681-bbc236825821",
+   "group": "applying environmental skills and competences"
+  },
+  {
+   "label": "manage quality",
+   "uri": "http://data.europa.eu/esco/skill/35ebe444-9ece-4fbc-a55d-e99ea37267ae",
+   "group": "working efficiently"
+  },
+  {
+   "label": "exercise self-reflection",
+   "uri": "http://data.europa.eu/esco/skill/409a0245-0e6c-4aac-ba16-0920ecb76a8d",
+   "group": "demonstrating willingness to learn"
+  },
+  {
+   "label": "demonstrate curiosity",
+   "uri": "http://data.europa.eu/esco/skill/429062f1-a958-43ea-83dd-4e1af078c156",
+   "group": "demonstrating willingness to learn"
+  },
+  {
+   "label": "manage personal progression",
+   "uri": "http://data.europa.eu/esco/skill/468135b7-5757-48c3-9509-fde0e13ec5be",
+   "group": "taking a proactive approach"
+  },
+  {
+   "label": "approach challenges positively",
+   "uri": "http://data.europa.eu/esco/skill/469748ce-051a-407e-9099-0c9415ac2705",
+   "group": "maintaining a positive attitude"
+  },
+  {
+   "label": "think analytically",
+   "uri": "http://data.europa.eu/esco/skill/4707da90-9cfc-46ca-8de0-38a0b7bfb137",
+   "group": "processing information, ideas and concepts"
+  },
+  {
+   "label": "adapt to change",
+   "uri": "http://data.europa.eu/esco/skill/49de9958-2aa4-4eef-a89d-fe5d5bcd28c4",
+   "group": "demonstrating willingness to learn"
+  },
+  {
+   "label": "adopt ways to reduce negative impact of consumption",
+   "uri": "http://data.europa.eu/esco/skill/4c3ab565-747c-4db3-8c47-79e8d6f98cf4",
+   "group": "applying environmental skills and competences"
+  },
+  {
+   "label": "maintain psychological well-being",
+   "uri": "http://data.europa.eu/esco/skill/4c772721-9280-49cb-9988-b6ea3d36b06d",
+   "group": "applying health-related skills and competences"
+  },
+  {
+   "label": "protect the health of others",
+   "uri": "http://data.europa.eu/esco/skill/4cde32b5-fc2f-4257-a8b9-5b15a67ee3e5",
+   "group": "applying health-related skills and competences"
+  },
+  {
+   "label": "moderate a discussion",
+   "uri": "http://data.europa.eu/esco/skill/5b46f572-7ced-4efd-b270-a81a164d521c",
+   "group": "communicating"
+  },
+  {
+   "label": "apply knowledge of science, technology and engineering",
+   "uri": "http://data.europa.eu/esco/skill/5c3ab99d-a3f1-4620-9602-d12d2151a03d",
+   "group": "applying general knowledge"
+  },
+  {
+   "label": "process spatial information",
+   "uri": "http://data.europa.eu/esco/skill/5c526c52-4f0a-4647-8c51-c91568acebb1",
+   "group": "working with numbers and measures"
+  },
+  {
+   "label": "respect the diversity of cultural values and norms",
+   "uri": "http://data.europa.eu/esco/skill/5ca953f7-541d-4f67-bc55-7721348366cf",
+   "group": "applying civic skills and competences"
+  },
+  {
+   "label": "cope with uncertainty",
+   "uri": "http://data.europa.eu/esco/skill/5cd1930c-278d-4929-b413-27352f5b3687",
+   "group": "maintaining a positive attitude"
+  },
+  {
+   "label": "address an audience",
+   "uri": "http://data.europa.eu/esco/skill/609a8ac1-9d29-4237-9886-596dbbe7ca8a",
+   "group": "communicating"
+  },
+  {
+   "label": "work in teams",
+   "uri": "http://data.europa.eu/esco/skill/60c78287-22eb-4103-9c8c-28deaa460da0",
+   "group": "collaborating in teams and networks"
+  },
+  {
+   "label": "show confidence",
+   "uri": "http://data.europa.eu/esco/skill/669b75d8-671c-4a1c-8e0b-6466c513c27d",
+   "group": "maintaining a positive attitude"
+  },
+  {
+   "label": "instruct others",
+   "uri": "http://data.europa.eu/esco/skill/699e7c26-6502-4e78-a823-3656ff5a5b8b",
+   "group": "supporting others"
+  },
+  {
+   "label": "operate digital hardware",
+   "uri": "http://data.europa.eu/esco/skill/6b2f8802-0cbf-436e-a37f-ca55ede41bbc",
+   "group": "working with digital devices and applications"
+  },
+  {
+   "label": "organise information, objects and resources",
+   "uri": "http://data.europa.eu/esco/skill/6b305973-8993-475f-bd8a-daf037c61401",
+   "group": "planning and organising"
+  },
+  {
+   "label": "interpret mathematical information",
+   "uri": "http://data.europa.eu/esco/skill/6fc6f757-6baa-49fe-9a82-6ba6a52f2e13",
+   "group": "working with numbers and measures"
+  },
+  {
+   "label": "demonstrate loyalty",
+   "uri": "http://data.europa.eu/esco/skill/72d1fa5d-1b7f-48e7-84e3-6e779841ddf1",
+   "group": "following ethical code of conduct"
+  },
+  {
+   "label": "lead others",
+   "uri": "http://data.europa.eu/esco/skill/75d8e5d9-bef3-418b-9011-01bff9f27207",
+   "group": "leading others"
+  },
+  {
+   "label": "show empathy",
+   "uri": "http://data.europa.eu/esco/skill/77b636e8-fab3-41a8-8022-1e0a354059dc",
+   "group": "supporting others"
+  },
+  {
+   "label": "negotiate compromises",
+   "uri": "http://data.europa.eu/esco/skill/7954861c-86d4-4529-afbb-2c23dab9ac74",
+   "group": "communicating"
+  },
+  {
+   "label": "cope with stress",
+   "uri": "http://data.europa.eu/esco/skill/7a147904-22b3-498a-b4d9-7bceeb86b45d",
+   "group": "maintaining a positive attitude"
+  },
+  {
+   "label": "work efficiently",
+   "uri": "http://data.europa.eu/esco/skill/7a93e22f-54d8-4bf0-9213-d711f6601b49",
+   "group": "working efficiently"
+  },
+  {
+   "label": "participate actively in civic life",
+   "uri": "http://data.europa.eu/esco/skill/7d9bace0-63d0-4848-ac87-350a98082c12",
+   "group": "applying civic skills and competences"
+  },
+  {
+   "label": "think critically",
+   "uri": "http://data.europa.eu/esco/skill/7dd94ad3-13d6-43fe-8b94-51fcbf67ced9",
+   "group": "processing information, ideas and concepts"
+  },
+  {
+   "label": "engage others in environment friendly behaviours",
+   "uri": "http://data.europa.eu/esco/skill/7f321b88-3d16-4e30-8163-5494ca8ce978",
+   "group": "applying environmental skills and competences"
+  },
+  {
+   "label": "attend to detail",
+   "uri": "http://data.europa.eu/esco/skill/83e6510b-ffeb-4aec-959c-4265fd0ff7b7",
+   "group": "working efficiently"
+  },
+  {
+   "label": "make an informed use of the health-care system",
+   "uri": "http://data.europa.eu/esco/skill/88b0c49e-7c2e-4ccc-aca3-fbd4bbc2081c",
+   "group": "applying health-related skills and competences"
+  },
+  {
+   "label": "promote the principles of democracy and rule of law",
+   "uri": "http://data.europa.eu/esco/skill/896a5e0c-7ac9-4e59-a9bf-17fdca6b1c37",
+   "group": "applying civic skills and competences"
+  },
+  {
+   "label": "express yourself creatively",
+   "uri": "http://data.europa.eu/esco/skill/93350886-a21b-4e61-a1b1-319a325c0f90",
+   "group": "applying cultural skills and competences"
+  },
+  {
+   "label": "resolve conflicts",
+   "uri": "http://data.europa.eu/esco/skill/96de2e86-e287-41f2-88ab-15a2343afc6f",
+   "group": "communicating"
+  },
+  {
+   "label": "appreciate diverse cultural and artistic expression",
+   "uri": "http://data.europa.eu/esco/skill/98a999db-72d5-4657-a0b0-2f850afd4368",
+   "group": "applying cultural skills and competences"
+  },
+  {
+   "label": "demonstrate willingness to learn",
+   "uri": "http://data.europa.eu/esco/skill/9bf266a6-188b-4d17-a22f-2f266d76832b",
+   "group": "demonstrating willingness to learn"
+  },
+  {
+   "label": "use equipment, tools or technology with precision",
+   "uri": "http://data.europa.eu/esco/skill/9c0f93f7-2592-4d4d-9673-fd640502345f",
+   "group": "manipulating and controlling objects and equipment"
+  },
+  {
+   "label": "maintain concentration for long periods",
+   "uri": "http://data.europa.eu/esco/skill/9cfd2219-553c-4d67-81e5-951e87c65135",
+   "group": "working efficiently"
+  },
+  {
+   "label": "identify problems",
+   "uri": "http://data.europa.eu/esco/skill/a628d2d1-f40a-4c37-a357-2801726f2996",
+   "group": "dealing with problems"
+  },
+  {
+   "label": "maintain physical fitness",
+   "uri": "http://data.europa.eu/esco/skill/a68bdf1e-b325-4880-b456-192c2891931a",
+   "group": "applying health-related skills and competences"
+  },
+  {
+   "label": "solve problems",
+   "uri": "http://data.europa.eu/esco/skill/adc6dc11-3376-467b-96c5-9b0a21edc869",
+   "group": "dealing with problems"
+  },
+  {
+   "label": "delegate responsibilities",
+   "uri": "http://data.europa.eu/esco/skill/b00e948c-19be-4951-8cff-60f88f1046e9",
+   "group": "leading others"
+  },
+  {
+   "label": "use communication and collaboration software",
+   "uri": "http://data.europa.eu/esco/skill/b080a008-a35d-4bd0-92e9-edf3773bb2b7",
+   "group": "working with digital devices and applications"
+  },
+  {
+   "label": "build team spirit",
+   "uri": "http://data.europa.eu/esco/skill/b19e0820-a96f-4c0a-a724-3c056180c1b3",
+   "group": "leading others"
+  },
+  {
+   "label": "improvise",
+   "uri": "http://data.europa.eu/esco/skill/b40584aa-7c63-4eed-9422-a9798fb95fdc",
+   "group": "thinking creatively and innovatively"
+  },
+  {
+   "label": "comply with regulations",
+   "uri": "http://data.europa.eu/esco/skill/b618584f-6bdf-4d8f-89a7-f28c2c95afc2",
+   "group": "following ethical code of conduct"
+  },
+  {
+   "label": "move objects",
+   "uri": "http://data.europa.eu/esco/skill/b6bdf202-524f-475d-b813-2aa9af005c37",
+   "group": "manipulating and controlling objects and equipment"
+  },
+  {
+   "label": "conduct web searches",
+   "uri": "http://data.europa.eu/esco/skill/ba93b71b-c433-4a01-8246-ed2daa85a9a2",
+   "group": "working with digital devices and applications"
+  },
+  {
+   "label": "manage digital identity",
+   "uri": "http://data.europa.eu/esco/skill/bc0b0b5d-f6be-405a-b224-b6902a4dbe97",
+   "group": "digital communication and collaboration | working with digital devices and applications"
+  },
+  {
+   "label": "demonstrate trustworthiness",
+   "uri": "http://data.europa.eu/esco/skill/bcf002ce-90f8-42e5-ac1b-5dba208639b0",
+   "group": "following ethical code of conduct"
+  },
+  {
+   "label": "show entrepreneurial spirit",
+   "uri": "http://data.europa.eu/esco/skill/bdcf429c-5ccf-4c3d-bb61-4c987573a35e",
+   "group": "applying entrepreneurial and financial skills and competences"
+  },
+  {
+   "label": "report facts",
+   "uri": "http://data.europa.eu/esco/skill/be6ab363-3de1-427f-a8ef-85d5b0250822",
+   "group": "communicating"
+  },
+  {
+   "label": "apply basic programming skills",
+   "uri": "http://data.europa.eu/esco/skill/bf4d884f-c848-402a-b130-69c266b04164",
+   "group": "working with digital devices and applications"
+  },
+  {
+   "label": "build networks",
+   "uri": "http://data.europa.eu/esco/skill/bf983f2a-e941-4646-811d-cc81060cb53f",
+   "group": "collaborating in teams and networks"
+  },
+  {
+   "label": "demonstrate intercultural competence",
+   "uri": "http://data.europa.eu/esco/skill/c10d5d87-36cf-42f5-8a12-e560fb5f4af8",
+   "group": "collaborating in teams and networks"
+  },
+  {
+   "label": "work independently",
+   "uri": "http://data.europa.eu/esco/skill/c29aa9d2-4da8-4bdd-831c-8d4a2fb51730",
+   "group": "working efficiently"
+  },
+  {
+   "label": "think innovatively",
+   "uri": "http://data.europa.eu/esco/skill/c2a0c52c-0b4b-4180-a918-92650ea3b458",
+   "group": "thinking creatively and innovatively"
+  },
+  {
+   "label": "demonstrate awareness of health risks",
+   "uri": "http://data.europa.eu/esco/skill/c4180af3-befd-4bd8-9a65-6a496f9d9f15",
+   "group": "applying health-related skills and competences"
+  },
+  {
+   "label": "think creatively",
+   "uri": "http://data.europa.eu/esco/skill/c624c6a3-b0ba-4a31-a296-0d433fe47e41",
+   "group": "thinking creatively and innovatively"
+  },
+  {
+   "label": "think holistically",
+   "uri": "http://data.europa.eu/esco/skill/d56e2c2f-3e01-4b76-a7bb-ecb6d430172f",
+   "group": "processing information, ideas and concepts"
+  },
+  {
+   "label": "make decisions",
+   "uri": "http://data.europa.eu/esco/skill/d62d2b4c-a6f8-439e-8a1b-4f29ab5f2c47",
+   "group": "taking a proactive approach"
+  },
+  {
+   "label": "create digital content",
+   "uri": "http://data.europa.eu/esco/skill/d822b4b2-26c7-4bd9-970d-229c6504f615",
+   "group": "working with digital devices and applications"
+  },
+  {
+   "label": "manage time",
+   "uri": "http://data.europa.eu/esco/skill/d9013e0e-e937-43d5-ab71-0e917ee882b8",
+   "group": "working efficiently"
+  },
+  {
+   "label": "apply hygiene standards",
+   "uri": "http://data.europa.eu/esco/skill/d9449998-c1f5-478c-a103-2255398cf0b6",
+   "group": "applying health-related skills and competences"
+  },
+  {
+   "label": "critically evaluate information and its sources",
+   "uri": "http://data.europa.eu/esco/skill/db33c0f3-43ee-4ba3-ba47-9269ac837697",
+   "group": "applying civic skills and competences"
+  },
+  {
+   "label": "manage chronic health conditions",
+   "uri": "http://data.europa.eu/esco/skill/dcc99418-d896-4b3b-8596-658093a17a8f",
+   "group": "applying health-related skills and competences"
+  },
+  {
+   "label": "apply knowledge of social sciences and humanities",
+   "uri": "http://data.europa.eu/esco/skill/deb3c1bc-d48a-42e6-b0cc-cb238534ec28",
+   "group": "applying general knowledge"
+  },
+  {
+   "label": "promote ideas, products, services",
+   "uri": "http://data.europa.eu/esco/skill/df5e3d02-9f0f-44ee-91c2-85c62f161868",
+   "group": "communicating"
+  },
+  {
+   "label": "motivate others",
+   "uri": "http://data.europa.eu/esco/skill/e2d44a9b-f28c-489e-9861-b654b5ded507",
+   "group": "leading others"
+  },
+  {
+   "label": "respect confidentiality obligations",
+   "uri": "http://data.europa.eu/esco/skill/e37d64dc-0f05-4ee8-b065-bf76f70d8f5c",
+   "group": "following ethical code of conduct"
+  },
+  {
+   "label": "plan",
+   "uri": "http://data.europa.eu/esco/skill/e49f4158-9d4c-425d-bf32-dfe89b19840a",
+   "group": "planning and organising"
+  },
+  {
+   "label": "react to physical changes or hazards",
+   "uri": "http://data.europa.eu/esco/skill/ef7562b2-f176-4d7c-a0b2-27ae8cce0b7d",
+   "group": "responding to physical circumstances"
+  },
+  {
+   "label": "apply digital security measures",
+   "uri": "http://data.europa.eu/esco/skill/f4346299-e22a-4686-8e61-2c9b0cd51c7d",
+   "group": "working with digital devices and applications"
+  },
+  {
+   "label": "exercise rights and responsibilities",
+   "uri": "http://data.europa.eu/esco/skill/f4bcdb75-df28-441d-a52b-9730904f36a1",
+   "group": "applying civic skills and competences"
+  },
+  {
+   "label": "memorise information",
+   "uri": "http://data.europa.eu/esco/skill/fa46a48d-9cb9-422d-afab-1047654dbcdd",
+   "group": "processing information, ideas and concepts"
+  },
+  {
+   "label": "keep an open mind",
+   "uri": "http://data.europa.eu/esco/skill/fd89f784-88dc-4d35-abd7-86aa073cab12",
+   "group": "demonstrating willingness to learn"
+  }
+ ]
+}

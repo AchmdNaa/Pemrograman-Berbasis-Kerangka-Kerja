@@ -1,0 +1,30 @@
+digraph G {
+graph [rankdir=LR, fontname="Helvetica", pad=0.5, nodesep=0.6, ranksep=1.3, label=<<b>Skema Graph Neo4j JobConnect (Modul B)</b><br/><font point-size="13" color="#475569">10 label utama berhierarki · 14 tipe relasi · ±280 node · disinkron dari MySQL (observer + php artisan graph:sync)</font>>, labelloc=t, fontsize=22];
+node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=12, penwidth=0, fontcolor=white, margin="0.18,0.1"];
+edge [fontname="Helvetica", fontsize=10, color="#475569", fontcolor="#334155"];
+Talenta [label=<<b>:Talenta</b><br/><font point-size="10">:FreshGraduate | :Profesional</font><br/><font point-size="9">id, nama, tipe, pengalaman_tahun, ipk</font>>, fillcolor="#0f766e"];
+Perusahaan [label=<<b>:Perusahaan</b><br/><font point-size="10">:Startup | :Korporasi</font><br/><font point-size="9">id, nama, ukuran, terverifikasi</font>>, fillcolor="#0e7490"];
+Industri [label=<<b>:Industri</b><br/><font point-size="9">id, nama, sektor</font>>, fillcolor="#64748b"];
+Kota [label=<<b>:Kota</b><br/><font point-size="9">id, nama, provinsi, pulau</font>>, fillcolor="#64748b"];
+Pendidikan [label=<<b>:Pendidikan</b><br/><font point-size="9">id, nama, jenjang</font>>, fillcolor="#64748b"];
+Pekerjaan [label=<<b>:Pekerjaan</b><br/><font point-size="9">id, nama, slug, level_karier, level_num</font>>, fillcolor="#7c3aed"];
+Lowongan [label=<<b>:Lowongan</b><br/><font point-size="9">id, judul, tipe_kerja, gaji_min, gaji_max, status</font>>, fillcolor="#4338ca"];
+Skill [label=<<b>:Skill</b><br/><font point-size="10">:HardSkill (:Programming | :DataAnalytics | :Cloud | :Security)<br/>:SoftSkill</font><br/><font point-size="9">id, nama, tipe, kategori</font>>, fillcolor="#b45309"];
+Kursus [label=<<b>:Kursus</b><br/><font point-size="10">:Online | :Bootcamp</font><br/><font point-size="9">id, nama, penyedia, harga, durasi_jam, rating</font>>, fillcolor="#be123c"];
+Sertifikasi [label=<<b>:Sertifikasi</b><br/><font point-size="9">id, nama, penerbit, masa_berlaku_tahun</font>>, fillcolor="#be123c"];
+Talenta -> Skill [label="MEMILIKI_SKILL {level}"];
+Talenta -> Lowongan [label="MELAMAR {status, tanggal}"];
+Talenta -> Pendidikan [label="LULUSAN"];
+Talenta -> Kota [label="TINGGAL_DI"];
+Lowongan -> Skill [label="MEMBUTUHKAN {wajib, level_min}"];
+Lowongan -> Pekerjaan [label="UNTUK_POSISI"];
+Lowongan -> Perusahaan [label="DIBUKA_OLEH"];
+Lowongan -> Kota [label="BERLOKASI_DI"];
+Perusahaan -> Industri [label="BERGERAK_DI"];
+Perusahaan -> Kota [label="BERLOKASI_DI"];
+Pekerjaan -> Skill [label="BUTUH_SKILL {tipe}"];
+Pekerjaan -> Pekerjaan [label="TRANSISI_KE\n{skill_sama, skill_baru, biaya}"];
+Skill -> Skill [label="PRASYARAT_DARI"];
+Kursus -> Skill [label="MENGAJARKAN {level_hasil}"];
+Sertifikasi -> Skill [label="MEMVALIDASI"];
+}
