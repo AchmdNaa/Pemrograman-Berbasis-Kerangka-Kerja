@@ -19,7 +19,8 @@ Repositori kumpulan tugas dan praktikum mata kuliah Pemrograman Berbasis Kerangk
 | 10 | MVC & Routing CodeIgniter 4 — ShopEase | [Minggu-10](Minggu-10) |
 | 11 | Authentication System & Model — ShopEase | [Minggu-11](Minggu-11) |
 | 12 | Model & CRUD dalam CodeIgniter — Product Management ShopEase + data karyawan | [Minggu-12](Minggu-12) |
-| 13 | Quiz CodeIgniter — Aplikasi Pemesanan Tiket Bus (TiketBus) | [Minggu-13](Minggu-13) |
+| 13 | Instalasi Laravel & Hello World | [Laravel-HelloWorld](Laravel-HelloWorld) |
+| 13 (quiz) | Quiz CodeIgniter — Aplikasi Pemesanan Tiket Bus (TiketBus) | [Minggu-13](Minggu-13) |
 | 14 | Latihan Web Framework CodeIgniter 4 — Pemesanan Tiket Online (TIKETIN) | [Minggu-14](Minggu-14) |
 | 15 | Latihan Studi Kasus Laravel — Aplikasi Kasir (KasirKu) | [Minggu-15](Minggu-15) |
 | Tambahan | Framework Laravel · CRUD Laravel 1 & 2 — Data Siswa | [DataSiswa-Laravel](DataSiswa-Laravel) |
