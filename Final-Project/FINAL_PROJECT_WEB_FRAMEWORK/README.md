@@ -72,10 +72,12 @@ FINAL_PROJECT_WEB_FRAMEWORK/
 │   ├── ActivityDiagram_Lowongan.png     # verifikasi perusahaan → publikasi lowongan
 │   ├── Skema_Graph_Neo4j.png            # skema knowledge graph Modul B
 │   ├── Dokumentasi_RSBP_Neo4j.md        # skema graph, sinkronisasi, Q1–Q8 + penalaran
-│   ├── Screenshot/                      # tangkapan layar (desktop & ponsel)
+│   ├── Screenshot/                      # tangkapan layar (desktop & ponsel; 50–58 = Modul B dengan Neo4j + GDS aktif)
+│   ├── Neo4j_Browser/                   # bukti skema, jumlah node/relasi, hierarki label di Neo4j Browser
 │   └── sumber-diagram/                  # sumber diagram (HTML, Graphviz DOT, generator ERD)
-├── 04_LAPORAN/Laporan_Final_Project.pdf
+├── 04_LAPORAN/Laporan_Final_Project.pdf (+ .docx, format Template TA ITS)
 ├── 05_VIDEO_DEMO/                       # naskah video & panduan presentasi
+├── 06_RSBP/                             # laporan Final Project RSBP (mata kuliah pasangan)
 └── README.md
 ```
 

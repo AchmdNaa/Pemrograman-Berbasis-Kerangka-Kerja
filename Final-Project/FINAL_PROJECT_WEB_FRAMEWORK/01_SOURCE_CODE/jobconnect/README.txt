@@ -4,10 +4,10 @@ Final Project RSBP (Neo4j) + PBKK (Laravel) - Teknik Informatika ITS 2026
 
 ANGGOTA RSBP DAN KUERI
   Derryell J. E. Pandiangan  : Q1 Rekomendasi lowongan, Q2 Skill gap + kursus
-  Achmad Najwa Ma'ruf        : B1 Sinkronisasi MySQL->Neo4j, Q3 Skill per industri, Q4 Skill langka
-  Bima Novrifa Ananditya     : Q5 Jalur karier (Dijkstra), Q6 Kota kekurangan talenta, B10 Graph explorer
-  Nabil Jamal Sungkar        : Q7 Skill strategis (PageRank), Q8 Pekerjaan mirip (Node Similarity)
-  Fitur tambahan             : Rekomendasi kandidat terbaik untuk lowongan (kebalikan Q1)
+  Achmad Najwa Ma'ruf        : B1 Sinkronisasi MySQL->Neo4j + penalaran TRANSISI_KE, Q5 Jalur karier (Dijkstra),
+                               Q7 Skill strategis (PageRank), B10 Graph explorer, Kandidat terbaik (kebalikan Q1)
+  Bima Novrifa Ananditya     : Q6 Kota kekurangan talenta, Q8 Pekerjaan mirip (Node Similarity)
+  Nabil Jamal Sungkar        : Q3 Skill per industri, Q4 Skill langka
 
 ISI FOLDER
   app/Services/Graph/GraphQueries.php    -> semua kueri Cypher Q1-Q8 + kandidat
