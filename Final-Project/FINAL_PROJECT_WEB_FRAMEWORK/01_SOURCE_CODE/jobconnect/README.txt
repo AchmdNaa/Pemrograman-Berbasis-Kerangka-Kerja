@@ -6,7 +6,7 @@ ANGGOTA RSBP DAN KUERI
   Derryell J. E. Pandiangan  : Q1 Rekomendasi lowongan, Q2 Skill gap + kursus
   Achmad Najwa Ma'ruf        : B1 Sinkronisasi MySQL->Neo4j + penalaran TRANSISI_KE, Q5 Jalur karier (Dijkstra),
                                Q7 Skill strategis (PageRank), B10 Graph explorer, Kandidat terbaik (kebalikan Q1)
-  Bima Novrifa Ananditya     : Q6 Kota kekurangan talenta, Q8 Pekerjaan mirip (Node Similarity)
+  Bima Novrifa Ananditya     : Q6 Pelatihan skill pembuka lowongan, Q8 Pivot karier personal
   Nabil Jamal Sungkar        : Q3 Skill per industri, Q4 Skill langka
 
 ISI FOLDER
@@ -41,7 +41,7 @@ CARA MENJALANKAN
 
 AKUN DEMO (password semua: Password123)
   admin@jobconnect.test      -> Pasar Kerja (Q3,Q4,Q6,Q7), Graph Explorer (B10), Data Master
-  najwa@mail.test            -> Rekomendasi (Q1), Skill Gap (Q2), Jalur Karier (Q5), Pekerjaan Mirip (Q8)
+  najwa@mail.test            -> Rekomendasi (Q1), Skill Gap (Q2), Jalur Karier (Q5), Pivot Karier (Q8)
   hr@nusantaradigital.test   -> Lowongan -> Kandidat terbaik
 
 UKURAN GRAPH

@@ -1,6 +1,6 @@
 @extends('layouts.panel')
 @section('title', 'Dashboard Pasar Kerja')
-@section('subtitle', 'Analitik graph Neo4j: skill dicari, skill langka, skill strategis, dan kota kekurangan talenta')
+@section('subtitle', 'Analitik graph Neo4j: skill dicari, skill langka, skill strategis, dan pelatihan pembuka lowongan')
 @include('graph._vis')
 @section('content')
 @php($anyError = $q3['error'] ?? $q4['error'] ?? null)
@@ -68,7 +68,7 @@
     <div class="col-xl-6">
         <div class="card h-100">
             <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
-                <span><i class="bi bi-geo-alt"></i> Kota paling kekurangan talenta @include('graph._owner', ['q' => 'Q6'])</span>
+                <span><i class="bi bi-mortarboard"></i> Pelatihan skill pembuka lowongan @include('graph._owner', ['q' => 'Q6'])</span>
                 <form method="GET" class="d-flex gap-2">
                     <input type="hidden" name="industri" value="{{ $industry }}">
                     <select name="skill" class="form-select form-select-sm" onchange="this.form.submit()" aria-label="Skill"><option value="">Semua skill</option>@foreach ($skills as $id => $n)<option value="{{ $id }}" @selected($skill === $id)>{{ $n }}</option>@endforeach</select>
@@ -76,8 +76,23 @@
             </div>
             @if ($q6['error'])<div class="card-body text-muted small">{{ $q6['error'] }}</div>@else
             <div class="table-responsive"><table class="table table-sm align-middle mb-0">
-                <thead><tr><th>Kota</th><th class="text-end">Lowongan</th><th class="text-end">Talenta</th><th class="text-end">Kekurangan</th></tr></thead>
-                <tbody>@forelse ($q6['result']['rows'] as $r)<tr><td class="small fw-semibold">{{ $r['kota'] }}<div class="text-muted fw-normal">{{ $r['provinsi'] }}</div></td><td class="text-end">{{ $r['permintaan'] }}</td><td class="text-end">{{ $r['pasokan'] }}</td><td class="text-end fw-bold {{ $r['kekurangan'] > 0 ? 'text-danger' : 'text-success' }}">{{ $r['kekurangan'] > 0 ? '+' : '' }}{{ $r['kekurangan'] }}</td></tr>@empty<tr><td colspan="4" class="text-center small text-muted py-3">Tidak ada lowongan aktif untuk skill ini.</td></tr>@endforelse</tbody>
+                <thead><tr><th>Skill &amp; Kursus</th><th class="text-end">Lowongan</th><th class="text-end">Peserta</th><th class="text-end">Estimasi &amp; Rekomendasi</th></tr></thead>
+                <tbody>@forelse ($q6['result']['rows'] as $r)
+                    <tr>
+                        <td class="small fw-semibold">
+                            {{ $r['skill'] }} <span class="text-muted fw-normal">· target lvl {{ $r['level_target'] }}</span>
+                            <div class="text-muted fw-normal">{{ $r['kursus'] ?? 'Belum ada kursus memadai' }}</div>
+                        </td>
+                        <td class="text-end" title="{{ implode(', ', $r['lowongan_terbuka'] ?? []) }}">{{ $r['n_lowongan'] }}</td>
+                        <td class="text-end" title="{{ implode(', ', $r['peserta'] ?? []) }}">{{ $r['n_peserta'] }}</td>
+                        <td class="text-end small">
+                            <div class="fw-semibold">{{ $r['total_biaya'] === null ? '-' : ($r['total_biaya'] === 0 ? 'Gratis' : rupiah($r['total_biaya'])) }}</div>
+                            <span class="badge {{ $r['rekomendasi'] === 'Prioritaskan untuk didanai' ? 'text-bg-success' : ($r['rekomendasi'] === 'Buat program pelatihan baru' ? 'text-bg-danger' : 'text-bg-light border') }}">{{ $r['rekomendasi'] }}</span>
+                        </td>
+                    </tr>
+                @empty
+                    <tr><td colspan="4" class="text-center small text-muted py-3">Tidak ada lowongan tanpa kandidat siap untuk skill ini.</td></tr>
+                @endforelse</tbody>
             </table></div>
             <div class="card-footer bg-white"><details><summary class="small fw-semibold"><i class="bi bi-code-slash"></i> Kueri Cypher</summary><pre class="cypher mt-2">{{ $q6['result']['cypher'] }}</pre></details></div>
             @endif

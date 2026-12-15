@@ -267,20 +267,50 @@ CYPHER;
         return ['cypher' => $cypher, 'engine' => $engine, 'rows' => $rows, 'graph' => $graph->toArray()];
     }
 
-    // =========================================================== Q6 — Kota paling kekurangan talenta (B7)
+    // =========================================================== Q6 — Pelatihan skill pembuka lowongan (B7)
 
     public const Q6 = <<<'CYPHER'
-// Q6: Kota dengan kekurangan talenta terbesar untuk suatu skill
-// permintaan = lowongan aktif di kota itu yang membutuhkan skill; pasokan = talenta di kota itu dengan level >= 3
-MATCH (s:Skill)<-[:MEMBUTUHKAN]-(l:Lowongan {status: 'open'})-[:BERLOKASI_DI]->(k:Kota)
+// Q6: Pelatihan skill apa yang paling banyak "membuka" lowongan yang belum punya kandidat siap?
+MATCH (l:Lowongan {status: 'open'})-[:DIBUKA_OLEH]->(:Perusahaan {terverifikasi: true})
+MATCH (l)-[:BERLOKASI_DI]->(k:Kota)
+MATCH (l)-[m:MEMBUTUHKAN {wajib: true}]->(s:Skill)
+MATCH (t:Talenta)-[:TINGGAL_DI]->(kt:Kota)
+WHERE t.gaji_harapan <= l.gaji_max AND (kt = k OR l.sistem_kerja = 'remote')
+OPTIONAL MATCH (t)-[h:MEMILIKI_SKILL]->(s)
+WITH l, t,
+     collect(CASE WHEN h IS NULL OR h.level < m.level_min
+                  THEN {id: s.id, butuh: m.level_min} END) AS kurang
+// Simpan per lowongan: sudah ada yang siap? siapa yang tinggal kurang 1 skill wajib?
+WITH l,
+     count(CASE WHEN size(kurang) = 0 THEN 1 END) AS n_siap,
+     collect(CASE WHEN size(kurang) = 1 THEN {t: t, gap: head(kurang)} END) AS hampir
+WHERE n_siap = 0
+UNWIND hampir AS c
+WITH l, c.t AS t, c.gap AS gap
+MATCH (s:Skill {id: gap.id})
 WHERE $skill IS NULL OR s.id = $skill
-WITH k, count(DISTINCT l) AS permintaan, collect(DISTINCT s) AS skills
-OPTIONAL MATCH (k)<-[:TINGGAL_DI]-(t:Talenta)-[h:MEMILIKI_SKILL]->(s2:Skill)
-WHERE s2 IN skills AND h.level >= 3
-WITH k, permintaan, count(DISTINCT t) AS pasokan
-RETURN k.nama AS kota, k.provinsi AS provinsi, k.pulau AS pulau, permintaan, pasokan,
-       permintaan - pasokan AS kekurangan
-ORDER BY kekurangan DESC, permintaan DESC
+// Hanya talenta yang seluruh prasyarat skill tersebut sudah dikuasai
+OPTIONAL MATCH (pre:Skill)-[:PRASYARAT_DARI]->(s)
+OPTIONAL MATCH (t)-[punya:MEMILIKI_SKILL]->(pre)
+WITH l, t, s, gap, count(pre) AS n_pre, count(punya) AS n_punya
+WHERE n_pre = n_punya
+WITH s, max(gap.butuh) AS level_target,
+     collect(DISTINCT l.judul + ' #' + toString(l.id)) AS lowongan_terbuka,
+     collect(DISTINCT t.nama) AS peserta
+OPTIONAL MATCH (kr:Kursus)-[a:MENGAJARKAN]->(s)
+WHERE a.level_hasil >= level_target
+WITH s, level_target, lowongan_terbuka, peserta, kr
+ORDER BY kr.harga ASC, kr.rating DESC
+WITH s, level_target, lowongan_terbuka, peserta, head(collect(kr)) AS kursus
+RETURN s.nama AS skill, level_target,
+       size(lowongan_terbuka) AS n_lowongan, lowongan_terbuka,
+       size(peserta) AS n_peserta, peserta,
+       kursus.nama AS kursus,
+       kursus.harga * size(peserta) AS total_biaya,
+       CASE WHEN kursus IS NULL              THEN 'Buat program pelatihan baru'
+            WHEN size(lowongan_terbuka) >= 2 THEN 'Prioritaskan untuk didanai'
+            ELSE 'Latih sesuai kebutuhan' END AS rekomendasi
+ORDER BY n_lowongan DESC, total_biaya ASC
 LIMIT $batas
 CYPHER;
 
@@ -336,57 +366,53 @@ CYPHER;
         return ['cypher' => self::Q7_CYPHER, 'engine' => 'Cypher', 'rows' => $this->neo->run(self::Q7_CYPHER, ['batas' => $limit]), 'graph' => null];
     }
 
-    // =========================================================== Q8 — Pekerjaan alternatif paling mirip (B9)
+    // =========================================================== Q8 — Rekomendasi pivot karier personal (B9)
 
-    public const Q8_GDS = <<<'CYPHER'
-// Q8 (GDS): Node Similarity (Jaccard) antar-Pekerjaan berdasarkan skill yang dibutuhkan
-// Langkah 1 — proyeksi graph (dijalankan terpisah)
-// CALL gds.graph.project('jc_mirip', ['Pekerjaan', 'Skill'], 'BUTUH_SKILL')
-CALL gds.nodeSimilarity.stream('jc_mirip', {topK: 20, similarityCutoff: 0.05})
-YIELD node1, node2, similarity
-WITH gds.util.asNode(node1) AS a, gds.util.asNode(node2) AS b, similarity
-WHERE a.id = $pekerjaan
-OPTIONAL MATCH (a)-[:BUTUH_SKILL]->(s:Skill)<-[:BUTUH_SKILL]-(b)
-RETURN b.id AS id, b.nama AS pekerjaan, b.level_karier AS level, round(similarity, 3) AS kemiripan,
-       collect(s.nama) AS skill_sama
-ORDER BY kemiripan DESC
-LIMIT 5
+    public const Q8 = <<<'CYPHER'
+// Q8: Rekomendasi pivot karier personal berdasarkan skill dimiliki, rantai prasyarat, & lowongan aktif
+MATCH (t:Talenta {id: $talenta})
+MATCH (j:Pekerjaan)-[:BUTUH_SKILL]->(s:Skill)
+OPTIONAL MATCH (t)-[h:MEMILIKI_SKILL]->(s)
+OPTIONAL MATCH (t)-[hp:MEMILIKI_SKILL]->(pre:Skill)-[:PRASYARAT_DARI*1..2]->(s)
+WHERE h IS NULL AND hp.level >= 2
+WITH t, j, s, coalesce(h.level, 0) AS lvl, count(DISTINCT pre) > 0 AS punya_prasyarat
+WITH j, count(s) AS total_skill,
+     collect(CASE WHEN lvl >= j.level_target THEN s.nama END) AS skill_siap,
+     collect(CASE WHEN (lvl > 0 AND lvl < j.level_target) OR (lvl = 0 AND punya_prasyarat) THEN s.nama END) AS skill_upskill,
+     collect(CASE WHEN lvl = 0 AND NOT punya_prasyarat THEN s.nama END) AS skill_blocker
+WHERE size(skill_siap) + size(skill_upskill) >= 3
+MATCH (l:Lowongan {status: 'open'})-[:UNTUK_POSISI]->(j)
+RETURN j.id AS id, j.nama AS pekerjaan, j.level_karier AS level,
+       toInteger(round(100.0 * (size(skill_siap) + 0.5 * size(skill_upskill)) / total_skill)) AS skor_kesiapan,
+       size(skill_siap) AS siap, size(skill_upskill) AS siap_upskill, size(skill_blocker) AS blocker,
+       count(DISTINCT l) AS lowongan_aktif, toInteger(round(avg(l.gaji_max))) AS rata_gaji,
+       CASE WHEN size(skill_blocker) = 0 AND size(skill_upskill) >= size(skill_siap) THEN 'Hidden Pivot'
+            WHEN size(skill_blocker) = 0 THEN 'Siap Transisi'
+            ELSE 'Perlu Fondasi' END AS kategori,
+       skill_siap, skill_upskill, skill_blocker
+ORDER BY blocker ASC, skor_kesiapan DESC, rata_gaji DESC
+LIMIT $batas
 CYPHER;
 
-    public const Q8_CYPHER = <<<'CYPHER'
-// Q8 (Cypher tanpa GDS): kemiripan Jaccard = |skill sama| / |gabungan skill|
-MATCH (a:Pekerjaan {id: $pekerjaan})-[:BUTUH_SKILL]->(s:Skill)<-[:BUTUH_SKILL]-(b:Pekerjaan)
-WITH a, b, collect(s.nama) AS skill_sama
-MATCH (a)-[:BUTUH_SKILL]->(sa:Skill)
-WITH a, b, skill_sama, count(sa) AS jumlah_a
-MATCH (b)-[:BUTUH_SKILL]->(sb:Skill)
-WITH b, skill_sama, jumlah_a, count(sb) AS jumlah_b
-RETURN b.id AS id, b.nama AS pekerjaan, b.level_karier AS level,
-       round(toFloat(size(skill_sama)) / (jumlah_a + jumlah_b - size(skill_sama)), 3) AS kemiripan,
-       skill_sama
-ORDER BY kemiripan DESC
-LIMIT 5
-CYPHER;
-
-    public function q8(int $pekerjaanId, string $nama = 'Pekerjaan'): array
+    public function q8(int $talentaId, int $limit = 7): array
     {
-        $rows = $this->viaGds('jc_mirip', "CALL gds.graph.project('jc_mirip', ['Pekerjaan', 'Skill'], 'BUTUH_SKILL') YIELD graphName RETURN graphName", self::Q8_GDS, ['pekerjaan' => $pekerjaanId]);
-        if ($rows !== null) {
-            [$cypher, $engine] = [self::Q8_GDS, 'GDS'];
-        } else {
-            $rows = $this->neo->run(self::Q8_CYPHER, ['pekerjaan' => $pekerjaanId]);
-            [$cypher, $engine] = [self::Q8_CYPHER, 'Cypher'];
-        }
+        $rows = $this->neo->run(self::Q8, ['talenta' => $talentaId, 'batas' => $limit]);
         $graph = new GraphBuilder();
-        $graph->node("J{$pekerjaanId}", 'Asal', $nama);
-        foreach ($rows as $r) {
-            $graph->node("J{$r['id']}", 'Pekerjaan', "{$r['pekerjaan']}\n" . round($r['kemiripan'] * 100) . '%');
-            foreach ($r['skill_sama'] as $s) {
-                $graph->node("S:{$s}", 'Skill', $s)->edge("J{$pekerjaanId}", "S:{$s}", '')->edge("J{$r['id']}", "S:{$s}", '');
+        $graph->node("T{$talentaId}", 'Talenta', 'Saya');
+        foreach (array_slice($rows, 0, 5) as $r) {
+            $graph->node("J{$r['id']}", 'Pekerjaan', "{$r['pekerjaan']}\n{$r['skor_kesiapan']}%");
+            foreach ($r['skill_siap'] as $s) {
+                $graph->node("S:{$s}", 'Skill', $s)->edge("T{$talentaId}", "S:{$s}", 'MEMILIKI_SKILL')->edge("J{$r['id']}", "S:{$s}", 'BUTUH_SKILL');
+            }
+            foreach ($r['skill_upskill'] as $s) {
+                $graph->node("S:{$s}", 'SkillKurang', $s)->edge("J{$r['id']}", "S:{$s}", 'siap upskill', true);
+            }
+            foreach ($r['skill_blocker'] as $s) {
+                $graph->node("S:{$s}", 'SkillKurang', $s)->edge("J{$r['id']}", "S:{$s}", 'blocker', true);
             }
         }
 
-        return ['cypher' => $cypher, 'engine' => $engine, 'rows' => $rows, 'graph' => $graph->toArray()];
+        return ['cypher' => self::Q8, 'engine' => 'Cypher', 'rows' => $rows, 'graph' => $graph->toArray()];
     }
 
     // =========================================================== Graph explorer (B10)

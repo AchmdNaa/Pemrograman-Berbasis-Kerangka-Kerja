@@ -2,18 +2,18 @@
 
 namespace App\Http\Controllers\Graph;
 
-use App\Models\JobCategory;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
-/** Q8 / B9 — Pekerjaan alternatif paling mirip (Node Similarity). */
+/** Q8 / B9 — Rekomendasi pivot karier personal berbasis rantai prasyarat & peluang pasar. */
 class SimilarJobController extends GraphController
 {
     public function index(Request $request): View
     {
-        $jobs = JobCategory::orderBy('name')->get();
-        $job = $jobs->firstWhere('id', $request->integer('pekerjaan')) ?? $jobs->firstWhere('name', 'Data Analyst') ?? $jobs->first();
+        $profile = $request->user()->seekerProfile()->withCount('skills')->firstOrFail();
 
-        return view('graph.similar-jobs', ['jobs' => $jobs, 'job' => $job] + $this->attempt(fn () => $this->queries->q8($job->id, $job->name)));
+        return view('graph.similar-jobs', [
+            'profile' => $profile,
+        ] + $this->attempt(fn () => $this->queries->q8($profile->id, 7)));
     }
 }

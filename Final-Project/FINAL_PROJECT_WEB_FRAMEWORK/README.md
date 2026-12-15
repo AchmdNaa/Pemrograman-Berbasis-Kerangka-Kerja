@@ -35,16 +35,16 @@ Di atas data MySQL itu, **Modul B (Neo4j)** membangun *knowledge graph* untuk de
 | No | Nama | NRP | Peran |
 |---|---|---|---|
 | 1 | Achmad Najwa Ma'ruf | 5025231265 | Backend, database, Form Request, laporan |
-| 2 | Derryell J. E. Pandiangan | [NRP] | Frontend, dashboard, alur lamaran, pengujian |
+| 2 | Derryell J. E. Pandiangan | 5025241175 | Frontend, dashboard, alur lamaran, pengujian |
 
 **RSBP (Modul B)**
 
 | Nama | Tanggung jawab |
 |---|---|
-| Derryell J. E. Pandiangan | Q1 Rekomendasi, Q2 Skill gap |
-| Achmad Najwa Ma'ruf | B1 Sinkronisasi, Q3 Skill per industri, Q4 Skill langka |
-| Bima Novrifa Ananditya | Q5 Jalur karier, Q6 Kota kekurangan talenta, B10 Graph explorer |
-| Nabil Jamal Sungkar | Q7 Skill strategis, Q8 Pekerjaan mirip |
+| Achmad Najwa Ma'ruf | B1 Sinkronisasi + penalaran TRANSISI_KE, Q5 Jalur karier (Dijkstra), Q7 Skill strategis (PageRank), B10 Graph explorer, Kandidat terbaik |
+| Derryell J. E. Pandiangan | Q1 Rekomendasi lowongan, Q2 Skill gap & kursus |
+| Bima Novrifa Ananditya | Q6 Pelatihan skill pembuka lowongan, Q8 Pivot karier personal |
+| Nabil Jamal Sungkar | Q3 Skill per industri, Q4 Skill langka |
 
 ## Daftar Isi
 
@@ -118,16 +118,16 @@ Dikirim / Diproses / Wawancara → Dibatalkan (oleh pelamar)
 | Q3 | 5 skill paling dicari per industri | Admin → Pasar Kerja |
 | Q4 | Skill paling langka (permintaan vs pasokan) | Admin → Pasar Kerja |
 | Q5 | Jalur karier tercepat (Dijkstra / Cypher) | Pencari Kerja → Jalur Karier |
-| Q6 | Kota dengan kekurangan talenta terbesar | Admin → Pasar Kerja |
+| Q6 | Pelatihan skill yang paling banyak membuka lowongan tanpa kandidat siap (penalaran what-if + prasyarat) | Admin → Pasar Kerja |
 | Q7 | Skill paling strategis (PageRank / Cypher) | Admin → Pasar Kerja |
-| Q8 | Pekerjaan alternatif paling mirip (Node Similarity / Jaccard) | Pencari Kerja → Pekerjaan Mirip |
+| Q8 | Rekomendasi pivot karier personal berbasis rantai prasyarat (`PRASYARAT_DARI*1..2`) dan lowongan aktif | Pencari Kerja → Pivot Karier |
 | B10 | Graph explorer interaktif + sinkron ulang | Admin → Graph Explorer |
 | + | **Rekomendasi kandidat terbaik** untuk satu lowongan (kebalikan Q1) | Perusahaan → Lowongan → Kandidat terbaik |
 
 Cara kerja Modul B:
 
 - Setiap halaman Modul B menampilkan **kueri Cypher** yang dijalankan (bisa disalin) beserta visualisasi graph-nya.
-- Q5, Q7, dan Q8 memakai plugin GDS bila terpasang. Tanpa GDS, sistem otomatis memakai versi Cypher biasa.
+- Q5 dan Q7 memakai plugin GDS bila terpasang. Tanpa GDS, sistem otomatis memakai versi Cypher biasa.
 - Jika Neo4j mati, seluruh Modul A tetap berjalan, dan halaman Modul B menampilkan *"Layanan rekomendasi tidak tersedia"*.
 
 Penjelasan lengkap (pemetaan tabel → label, properti, penalaran tiap kueri) ada di [`03_DOKUMENTASI/Dokumentasi_RSBP_Neo4j.md`](03_DOKUMENTASI/Dokumentasi_RSBP_Neo4j.md).

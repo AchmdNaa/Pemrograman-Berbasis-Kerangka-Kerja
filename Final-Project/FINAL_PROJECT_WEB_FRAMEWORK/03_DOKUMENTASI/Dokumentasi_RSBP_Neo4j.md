@@ -5,10 +5,10 @@ Mata kuliah Reasoning System Berbasis Pengetahuan (RSBP) · Teknik Informatika I
 
 | Anggota | Tanggung jawab |
 |---|---|
+| Achmad Najwa Ma'ruf | B1 Sinkronisasi MySQL → Neo4j + penalaran TRANSISI_KE, Q5 Jalur karier (Dijkstra), Q7 Skill strategis (PageRank), B10 Graph explorer, Kandidat terbaik |
 | Derryell J. E. Pandiangan | Q1 Rekomendasi lowongan, Q2 Skill gap + kursus |
-| Achmad Najwa Ma'ruf | B1 Sinkronisasi MySQL → Neo4j, Q3 Skill per industri, Q4 Skill langka |
-| Bima Novrifa Ananditya | Q5 Jalur karier (Dijkstra), Q6 Kota kekurangan talenta, B10 Graph explorer |
-| Nabil Jamal Sungkar | Q7 Skill strategis (PageRank), Q8 Pekerjaan mirip (Node Similarity) |
+| Bima Novrifa Ananditya | Q6 Pelatihan skill pembuka lowongan, Q8 Pivot karier personal |
+| Nabil Jamal Sungkar | Q3 Skill per industri, Q4 Skill langka |
 
 ---
 
@@ -30,7 +30,7 @@ Pertanyaan seperti ini butuh penelusuran relasi berlapis. Di SQL, penelusuran se
    - Halaman Modul B menampilkan pesan *"Layanan rekomendasi tidak tersedia"*.
    - Fitur lain tetap berjalan, dan ini diuji di skenario black-box RES-01 s.d. RES-03.
 3. **Transparan.** Setiap halaman Modul B menampilkan kueri Cypher yang benar-benar dijalankan, dengan tombol salin. Hasilnya juga divisualisasikan sebagai graph (vis-network).
-4. **Berjalan dengan atau tanpa GDS.** Q5, Q7, dan Q8 memakai plugin Graph Data Science bila terpasang. Bila tidak, sistem otomatis memakai versi Cypher murni. Mesin yang dipakai ditampilkan sebagai badge `GDS` / `Cypher`.
+4. **Berjalan dengan atau tanpa GDS.** Q5 dan Q7 memakai plugin Graph Data Science bila terpasang. Bila tidak, sistem otomatis memakai versi Cypher murni. Mesin yang dipakai ditampilkan sebagai badge `GDS` / `Cypher`.
 
 Komunikasi Laravel → Neo4j memakai **HTTP Query API** (`POST /db/{db}/query/v2`), dengan *fallback* ke `/db/{db}/tx/commit` untuk Neo4j 4.x/5.x lama. Dengan cara ini tidak dibutuhkan driver Bolt atau ekstensi PHP tambahan.
 
@@ -298,7 +298,7 @@ ORDER BY CASE b.tipe WHEN 'essential' THEN 0 ELSE 1 END, level_sekarang, skill
 
 ### Q3 — Skill paling dicari per industri
 
-**Pemilik:** Achmad Najwa Ma'ruf · **Halaman:** Admin → Dashboard Pasar Kerja (`/admin/pasar-kerja`)
+**Pemilik:** Nabil Jamal Sungkar · **Halaman:** Admin → Dashboard Pasar Kerja (`/admin/pasar-kerja`)
 
 **Penalaran.** Pola jalur 4 langkah `Industri ← Perusahaan ← Lowongan → Skill` dihitung per industri.
 
@@ -318,7 +318,7 @@ ORDER BY industri
 
 ### Q4 — Skill paling langka
 
-**Pemilik:** Achmad Najwa Ma'ruf · **Halaman:** Admin → Dashboard Pasar Kerja
+**Pemilik:** Nabil Jamal Sungkar · **Halaman:** Admin → Dashboard Pasar Kerja
 
 **Penalaran.** Kelangkaan = permintaan dibanding pasokan.
 
@@ -343,7 +343,7 @@ LIMIT $batas
 
 ### Q5 — Jalur karier tercepat (Dijkstra)
 
-**Pemilik:** Bima Novrifa Ananditya · **Halaman:** Pencari Kerja → Jalur Karier (`/pencari-kerja/jalur-karier`)
+**Pemilik:** Achmad Najwa Ma'ruf · **Halaman:** Pencari Kerja → Jalur Karier (`/pencari-kerja/jalur-karier`)
 
 **Penalaran.** Graph `Pekerjaan -[:TRANSISI_KE {biaya}]-> Pekerjaan` (hasil penalaran B1) dipakai sebagai graph berbobot; jalur terpendek = urutan perpindahan posisi dengan **jumlah skill baru paling sedikit**.
 
@@ -379,33 +379,65 @@ RETURN total_biaya,
                                  skill_baru: r.skill_baru, biaya: r.biaya}] AS langkah
 ```
 
-### Q6 — Kota paling kekurangan talenta
+### Q6 — Pelatihan skill pembuka lowongan tanpa kandidat siap
 
 **Pemilik:** Bima Novrifa Ananditya · **Halaman:** Admin → Dashboard Pasar Kerja (filter skill)
 
-**Penalaran.** Per kota, bandingkan lowongan aktif (`BERLOKASI_DI`) yang membutuhkan skill dengan talenta yang `TINGGAL_DI` kota itu dan menguasai skill tersebut minimal level 3.
+**Penalaran (what-if + rantai prasyarat).** Untuk setiap lowongan aktif dari perusahaan terverifikasi:
 
-- **Kekurangan = permintaan − pasokan**; nilai positif besar = peluang perekrutan jarak jauh / pelatihan daerah.
-- Parameter `$skill` opsional: kosong = semua skill.
+- Talenta dianggap relevan jika gaji harapannya masuk rentang dan tinggal sekota (atau lowongan remote).
+- Lowongan yang **belum punya satu pun kandidat siap** (semua skill wajib terpenuhi) dipilih.
+- Talenta yang **kurang tepat 1 skill wajib** dan sudah menguasai seluruh prasyarat skill itu (`PRASYARAT_DARI`) dianggap "hampir siap".
+- Skill tersebut menjadi kandidat pelatihan: berapa lowongan yang terbuka bila dilatih, siapa pesertanya, kursus termurah, total biaya, dan rekomendasi kebijakan.
 
 ```cypher
-// Q6: Kota dengan kekurangan talenta terbesar untuk suatu skill
-// permintaan = lowongan aktif di kota itu yang membutuhkan skill; pasokan = talenta di kota itu dengan level >= 3
-MATCH (s:Skill)<-[:MEMBUTUHKAN]-(l:Lowongan {status: 'open'})-[:BERLOKASI_DI]->(k:Kota)
+// Q6: Pelatihan skill apa yang paling banyak "membuka" lowongan yang belum punya kandidat siap?
+MATCH (l:Lowongan {status: 'open'})-[:DIBUKA_OLEH]->(:Perusahaan {terverifikasi: true})
+MATCH (l)-[:BERLOKASI_DI]->(k:Kota)
+MATCH (l)-[m:MEMBUTUHKAN {wajib: true}]->(s:Skill)
+MATCH (t:Talenta)-[:TINGGAL_DI]->(kt:Kota)
+WHERE t.gaji_harapan <= l.gaji_max AND (kt = k OR l.sistem_kerja = 'remote')
+OPTIONAL MATCH (t)-[h:MEMILIKI_SKILL]->(s)
+WITH l, t,
+     collect(CASE WHEN h IS NULL OR h.level < m.level_min
+                  THEN {id: s.id, butuh: m.level_min} END) AS kurang
+// Simpan per lowongan: sudah ada yang siap? siapa yang tinggal kurang 1 skill wajib?
+WITH l,
+     count(CASE WHEN size(kurang) = 0 THEN 1 END) AS n_siap,
+     collect(CASE WHEN size(kurang) = 1 THEN {t: t, gap: head(kurang)} END) AS hampir
+WHERE n_siap = 0
+UNWIND hampir AS c
+WITH l, c.t AS t, c.gap AS gap
+MATCH (s:Skill {id: gap.id})
 WHERE $skill IS NULL OR s.id = $skill
-WITH k, count(DISTINCT l) AS permintaan, collect(DISTINCT s) AS skills
-OPTIONAL MATCH (k)<-[:TINGGAL_DI]-(t:Talenta)-[h:MEMILIKI_SKILL]->(s2:Skill)
-WHERE s2 IN skills AND h.level >= 3
-WITH k, permintaan, count(DISTINCT t) AS pasokan
-RETURN k.nama AS kota, k.provinsi AS provinsi, k.pulau AS pulau, permintaan, pasokan,
-       permintaan - pasokan AS kekurangan
-ORDER BY kekurangan DESC, permintaan DESC
+// Hanya talenta yang seluruh prasyarat skill tersebut sudah dikuasai
+OPTIONAL MATCH (pre:Skill)-[:PRASYARAT_DARI]->(s)
+OPTIONAL MATCH (t)-[punya:MEMILIKI_SKILL]->(pre)
+WITH l, t, s, gap, count(pre) AS n_pre, count(punya) AS n_punya
+WHERE n_pre = n_punya
+WITH s, max(gap.butuh) AS level_target,
+     collect(DISTINCT l.judul + ' #' + toString(l.id)) AS lowongan_terbuka,
+     collect(DISTINCT t.nama) AS peserta
+OPTIONAL MATCH (kr:Kursus)-[a:MENGAJARKAN]->(s)
+WHERE a.level_hasil >= level_target
+WITH s, level_target, lowongan_terbuka, peserta, kr
+ORDER BY kr.harga ASC, kr.rating DESC
+WITH s, level_target, lowongan_terbuka, peserta, head(collect(kr)) AS kursus
+RETURN s.nama AS skill, level_target,
+       size(lowongan_terbuka) AS n_lowongan, lowongan_terbuka,
+       size(peserta) AS n_peserta, peserta,
+       kursus.nama AS kursus,
+       kursus.harga * size(peserta) AS total_biaya,
+       CASE WHEN kursus IS NULL              THEN 'Buat program pelatihan baru'
+            WHEN size(lowongan_terbuka) >= 2 THEN 'Prioritaskan untuk didanai'
+            ELSE 'Latih sesuai kebutuhan' END AS rekomendasi
+ORDER BY n_lowongan DESC, total_biaya ASC
 LIMIT $batas
 ```
 
 ### Q7 — Skill paling strategis (PageRank)
 
-**Pemilik:** Nabil Jamal Sungkar · **Halaman:** Admin → Dashboard Pasar Kerja
+**Pemilik:** Achmad Najwa Ma'ruf · **Halaman:** Admin → Dashboard Pasar Kerja
 
 **Penalaran.** Skill strategis bukan hanya yang sering diminta, tetapi juga yang menjadi **fondasi** skill lain.
 
@@ -448,46 +480,43 @@ ORDER BY skor DESC
 LIMIT $batas
 ```
 
-### Q8 — Pekerjaan alternatif paling mirip (Node Similarity)
+### Q8 — Rekomendasi pivot karier personal
 
-**Pemilik:** Nabil Jamal Sungkar · **Halaman:** Pencari Kerja → Pekerjaan Mirip (`/pencari-kerja/pekerjaan-mirip`)
+**Pemilik:** Bima Novrifa Ananditya · **Halaman:** Pencari Kerja → Pivot Karier (`/pencari-kerja/pekerjaan-mirip`)
 
-**Penalaran.** Dua pekerjaan mirip jika membutuhkan himpunan skill yang tumpang tindih — berguna bagi talenta yang ingin berpindah bidang dengan modal skill yang ada.
+**Penalaran (rantai prasyarat multi-hop).** Setiap skill yang dibutuhkan suatu pekerjaan diklasifikasikan terhadap skill talenta:
 
-- **GDS**: proyeksi bipartit `jc_mirip` (Pekerjaan–Skill) lalu `gds.nodeSimilarity.stream` (Jaccard, topK 20).
-- **Tanpa GDS**: Jaccard manual = |skill sama| / (|A| + |B| − |skill sama|).
-- Skill yang sama ditampilkan agar alasan kemiripan dapat dijelaskan (explainable).
+- **Siap**: level talenta sudah mencapai `level_target` pekerjaan.
+- **Siap upskill**: level masih kurang, atau belum dimiliki tetapi talenta sudah menguasai prasyaratnya (`PRASYARAT_DARI*1..2`, level ≥ 2).
+- **Blocker**: belum dimiliki dan prasyaratnya juga belum ada.
 
-```cypher
-// Q8 (GDS): Node Similarity (Jaccard) antar-Pekerjaan berdasarkan skill yang dibutuhkan
-// Langkah 1 — proyeksi graph (dijalankan terpisah)
-// CALL gds.graph.project('jc_mirip', ['Pekerjaan', 'Skill'], 'BUTUH_SKILL')
-CALL gds.nodeSimilarity.stream('jc_mirip', {topK: 20, similarityCutoff: 0.05})
-YIELD node1, node2, similarity
-WITH gds.util.asNode(node1) AS a, gds.util.asNode(node2) AS b, similarity
-WHERE a.id = $pekerjaan
-OPTIONAL MATCH (a)-[:BUTUH_SKILL]->(s:Skill)<-[:BUTUH_SKILL]-(b)
-RETURN b.id AS id, b.nama AS pekerjaan, b.level_karier AS level, round(similarity, 3) AS kemiripan,
-       collect(s.nama) AS skill_sama
-ORDER BY kemiripan DESC
-LIMIT 5
-```
+Skor kesiapan = (siap + 0,5 × siap upskill) / total skill. Pekerjaan dengan lowongan aktif diurutkan dari blocker paling sedikit, skor kesiapan, lalu rata-rata gaji, dan diberi kategori **Hidden Pivot**, **Siap Transisi**, atau **Perlu Fondasi**.
 
 ```cypher
-// Q8 (Cypher tanpa GDS): kemiripan Jaccard = |skill sama| / |gabungan skill|
-MATCH (a:Pekerjaan {id: $pekerjaan})-[:BUTUH_SKILL]->(s:Skill)<-[:BUTUH_SKILL]-(b:Pekerjaan)
-WITH a, b, collect(s.nama) AS skill_sama
-MATCH (a)-[:BUTUH_SKILL]->(sa:Skill)
-WITH a, b, skill_sama, count(sa) AS jumlah_a
-MATCH (b)-[:BUTUH_SKILL]->(sb:Skill)
-WITH b, skill_sama, jumlah_a, count(sb) AS jumlah_b
-RETURN b.id AS id, b.nama AS pekerjaan, b.level_karier AS level,
-       round(toFloat(size(skill_sama)) / (jumlah_a + jumlah_b - size(skill_sama)), 3) AS kemiripan,
-       skill_sama
-ORDER BY kemiripan DESC
-LIMIT 5
+// Q8: Rekomendasi pivot karier personal berdasarkan skill dimiliki, rantai prasyarat, & lowongan aktif
+MATCH (t:Talenta {id: $talenta})
+MATCH (j:Pekerjaan)-[:BUTUH_SKILL]->(s:Skill)
+OPTIONAL MATCH (t)-[h:MEMILIKI_SKILL]->(s)
+OPTIONAL MATCH (t)-[hp:MEMILIKI_SKILL]->(pre:Skill)-[:PRASYARAT_DARI*1..2]->(s)
+WHERE h IS NULL AND hp.level >= 2
+WITH t, j, s, coalesce(h.level, 0) AS lvl, count(DISTINCT pre) > 0 AS punya_prasyarat
+WITH j, count(s) AS total_skill,
+     collect(CASE WHEN lvl >= j.level_target THEN s.nama END) AS skill_siap,
+     collect(CASE WHEN (lvl > 0 AND lvl < j.level_target) OR (lvl = 0 AND punya_prasyarat) THEN s.nama END) AS skill_upskill,
+     collect(CASE WHEN lvl = 0 AND NOT punya_prasyarat THEN s.nama END) AS skill_blocker
+WHERE size(skill_siap) + size(skill_upskill) >= 3
+MATCH (l:Lowongan {status: 'open'})-[:UNTUK_POSISI]->(j)
+RETURN j.id AS id, j.nama AS pekerjaan, j.level_karier AS level,
+       toInteger(round(100.0 * (size(skill_siap) + 0.5 * size(skill_upskill)) / total_skill)) AS skor_kesiapan,
+       size(skill_siap) AS siap, size(skill_upskill) AS siap_upskill, size(skill_blocker) AS blocker,
+       count(DISTINCT l) AS lowongan_aktif, toInteger(round(avg(l.gaji_max))) AS rata_gaji,
+       CASE WHEN size(skill_blocker) = 0 AND size(skill_upskill) >= size(skill_siap) THEN 'Hidden Pivot'
+            WHEN size(skill_blocker) = 0 THEN 'Siap Transisi'
+            ELSE 'Perlu Fondasi' END AS kategori,
+       skill_siap, skill_upskill, skill_blocker
+ORDER BY blocker ASC, skor_kesiapan DESC, rata_gaji DESC
+LIMIT $batas
 ```
-
 
 ## 4a. Rekomendasi kandidat untuk perusahaan (kebalikan Q1)
 
@@ -518,7 +547,7 @@ ORDER BY skor DESC, wajib_kurang ASC, satu_kota DESC, pengalaman DESC
 LIMIT $batas
 ```
 
-## 5. B10 — Graph explorer (Bima Novrifa Ananditya)
+## 5. B10 — Graph explorer (Achmad Najwa Ma'ruf)
 
 Halaman **Admin → Graph Explorer** (`/admin/graph-explorer`) berisi:
 

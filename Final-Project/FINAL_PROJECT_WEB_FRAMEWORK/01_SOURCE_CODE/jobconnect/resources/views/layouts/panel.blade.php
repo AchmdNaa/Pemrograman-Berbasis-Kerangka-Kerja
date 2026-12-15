@@ -56,7 +56,7 @@
                 <a class="nav-link {{ $is('seeker.recommendations') }}" href="{{ route('seeker.recommendations') }}"><i class="bi bi-stars"></i> Rekomendasi</a>
                 <a class="nav-link {{ $is('seeker.skill-gap') }}" href="{{ route('seeker.skill-gap') }}"><i class="bi bi-bar-chart-steps"></i> Skill Gap &amp; Kursus</a>
                 <a class="nav-link {{ $is('seeker.career-path') }}" href="{{ route('seeker.career-path') }}"><i class="bi bi-signpost-split"></i> Jalur Karier</a>
-                <a class="nav-link {{ $is('seeker.similar-jobs') }}" href="{{ route('seeker.similar-jobs') }}"><i class="bi bi-intersect"></i> Pekerjaan Mirip</a>
+                <a class="nav-link {{ $is('seeker.similar-jobs') }}" href="{{ route('seeker.similar-jobs') }}"><i class="bi bi-intersect"></i> Pivot Karier</a>
             @endif
             <div class="heading">Akun</div>
             <a class="nav-link {{ $is('notifications.*') }}" href="{{ route('notifications.index') }}"><i class="bi bi-bell"></i> Notifikasi</a>
